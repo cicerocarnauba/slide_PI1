@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint 2 Review · LivroCMEI · Projeto Integrado I</title>
+<meta name="description" content="Sprint 2 Review do LivroCMEI – Sistema de Gerenciamento de Acervo. UFC Campus Quixadá, Projeto Integrado I.">
+<style>
+:root{
+  --dk:#052E16; --g1:#166534; --g2:#16A34A; --g3:#22C55E; --lt:#F0FDF4; --tx:#0F172A;
+  --slate:#64748B; --coral:#DC2626;
+  --font:"Segoe UI",Inter,system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#03120A;font-family:var(--font);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;background:#fff;overflow:hidden;
+  transform-origin:center center;transform:translate(-50%,-50%) scale(var(--s,1))}
+.slide{position:absolute;inset:0;padding:46px 64px 64px;color:var(--tx);font-size:19px;line-height:1.35;
+  opacity:0;visibility:hidden;transform:translateX(50px) scale(.985);
+  transition:opacity .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1),visibility .5s;
+  background:radial-gradient(circle at 92% 6%,rgba(187,247,208,.5) 0,transparent 38%),
+             radial-gradient(circle at 4% 94%,rgba(240,253,244,.8) 0,transparent 32%),#fff}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide.before{transform:translateX(-50px) scale(.985)}
+.notes{display:none}
+
+@keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.65)}70%{transform:scale(1.1)}100%{opacity:1;transform:scale(1)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+h2.title{font-size:38px;line-height:1.2;font-weight:800;letter-spacing:-.025em;color:var(--tx);margin-bottom:6px}
+h2.title em{font-style:normal;color:var(--g2)}
+.lead{font-size:19px;color:var(--slate);margin-bottom:24px}
+.slide.active h2.title{animation:fadeDown .48s cubic-bezier(.16,1,.3,1) both}
+.slide.active .lead{animation:fadeDown .48s cubic-bezier(.16,1,.3,1) .08s both}
+h3{font-size:21px;line-height:1.25;font-weight:700}
+
+/* cover */
+.cover{padding:0;background:linear-gradient(135deg,#052E16 0%,#14532D 55%,#166534 100%);color:#fff;overflow:hidden}
+.cover .hills{position:absolute;left:0;right:0;bottom:0;height:300px;object-fit:cover;object-position:bottom;opacity:.18;mix-blend-mode:luminosity}
+.cover .orb{position:absolute;border-radius:50%;filter:blur(2px);animation:drift 7s ease-in-out infinite}
+.cover .orb.a{width:520px;height:520px;right:-120px;top:-160px;background:radial-gradient(circle,rgba(34,197,94,.45),transparent 68%)}
+.cover .orb.b{width:380px;height:380px;right:140px;bottom:-170px;background:radial-gradient(circle,rgba(134,239,172,.28),transparent 68%);animation-delay:-3s}
+.cover .ufc{position:absolute;left:76px;top:52px;height:62px;opacity:.95}
+.cover .content{position:absolute;left:76px;top:170px;max-width:760px}
+.cover .tag{display:inline-block;background:rgba(34,197,94,.18);border:1.5px solid rgba(134,239,172,.5);color:#BBF7D0;
+  font-weight:700;font-size:15px;letter-spacing:.08em;padding:6px 18px;border-radius:999px;margin-bottom:24px}
+.cover h1{font-size:76px;line-height:1.04;font-weight:800;letter-spacing:-.03em;margin-bottom:14px}
+.cover h1 span{color:#4ADE80}
+.cover .sub{font-size:24px;color:#DCFCE7;margin-bottom:34px;font-weight:400}
+.cover .rule{width:100%;max-width:560px;height:1.5px;background:rgba(187,247,208,.3);margin-bottom:24px}
+.cover .team{font-size:19px;font-weight:600;color:#fff;margin-bottom:8px}
+.cover .inst{font-size:15px;color:#A7F3D0;letter-spacing:.04em}
+.cover .hint{position:absolute;left:76px;bottom:62px;font-size:13px;color:#86EFAC;opacity:.8}
+.cover .book{position:absolute;right:120px;top:210px;width:330px;height:330px;border-radius:50%;
+  background:linear-gradient(145deg,#22C55E,#15803D);box-shadow:0 30px 70px -10px rgba(0,0,0,.5),0 0 90px rgba(34,197,94,.35);
+  display:grid;place-items:center;animation:breathe 5s ease-in-out infinite}
+.cover .book svg{width:170px;height:170px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cover.active .tag{animation:fadeDown .5s both}
+.cover.active h1{animation:fadeDown .55s .06s both}
+.cover.active .sub{animation:rise .55s .12s both}
+.cover.active .rule{animation:rise .55s .18s both}
+.cover.active .team,.cover.active .inst{animation:rise .55s .24s both}
+.cover.active .book{animation:pop .75s cubic-bezier(.34,1.56,.64,1) both,breathe 5s 1s ease-in-out infinite}
+
+/* cards */
+.card{background:#fff;border:1.5px solid #E2E8F0;border-radius:16px;padding:20px;
+  box-shadow:0 4px 12px -2px rgba(15,23,42,.04);transition:transform .28s cubic-bezier(.16,1,.3,1),box-shadow .28s,border-color .28s}
+.card:hover{transform:translateY(-4px);border-color:#86EFAC;box-shadow:0 14px 28px -6px rgba(22,163,74,.16)}
+.grid{display:grid;gap:18px}
+.step{opacity:0;visibility:hidden;transform:translateY(22px);pointer-events:none;
+  transition:opacity .42s cubic-bezier(.16,1,.3,1),transform .42s cubic-bezier(.16,1,.3,1),visibility .42s}
+.step.visible{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+
+/* HU matrix */
+.matrix{display:flex;flex-direction:column;gap:16px}
+.mrow{display:grid;grid-template-columns:130px repeat(4,1fr);gap:16px;align-items:stretch}
+.rlabel{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border-radius:16px;
+  background:linear-gradient(140deg,#14532D,#16A34A);color:#fff;font-weight:800;font-size:22px;
+  box-shadow:0 8px 20px -4px rgba(22,101,52,.35)}
+.rlabel svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hu{padding:14px 16px;display:flex;flex-direction:column;gap:3px;height:148px}
+.hu .id{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--g2)}
+.hu h3{font-size:20px}
+.hu .who{font-size:14px;color:var(--slate);margin-top:2px}
+.hu .ok{margin-top:auto;align-self:flex-start;font-size:13px;font-weight:700;color:#166534;background:#DCFCE7;border:1px solid #86EFAC;padding:3px 12px;border-radius:999px}
+
+/* screenshots */
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.shot{display:flex;flex-direction:column;gap:12px}
+.chip{align-self:flex-start;font-weight:700;font-size:16px;color:#fff;background:linear-gradient(135deg,#22C55E,#15803D);padding:6px 20px;border-radius:999px;box-shadow:0 4px 12px rgba(22,163,74,.3)}
+.frame{border-radius:14px;overflow:hidden;border:1.5px solid #D1D5DB;box-shadow:0 16px 36px -10px rgba(15,23,42,.28);cursor:zoom-in;
+  transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s;background:#0F172A}
+.frame:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 22px 44px -10px rgba(22,163,74,.35)}
+.frame img{display:block;width:100%;height:auto}
+
+/* validation */
+.valid{display:grid;grid-template-columns:1fr 330px;gap:34px;align-items:center}
+.valid .frame{border-radius:16px}
+.side{display:flex;flex-direction:column;gap:14px}
+.side .card{padding:18px 22px}
+.side h3{font-size:19px;margin-bottom:4px}
+.side p{font-size:16px;color:#475569}
+
+/* next sprint */
+.next-banner{display:flex;align-items:center;gap:18px;border-radius:16px;padding:18px 28px;margin-bottom:24px;color:#fff;
+  background:linear-gradient(90deg,#16A34A,#15803D);box-shadow:0 8px 20px -4px rgba(22,163,74,.35);font-weight:600;font-size:19px}
+.next-banner b{font-size:26px;font-weight:800}
+.next .hu{height:210px}
+.next .hu h3{font-size:24px}
+.next .hu .who{font-size:16px}
+.next .hu .ok{color:#92400E;background:#FEF3C7;border-color:#FCD34D;font-size:14px}
+
+/* links */
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:20px}
+.link{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:34px 24px;text-decoration:none;color:inherit;height:340px}
+.link .ico{height:104px;display:grid;place-items:center}
+.link .ico img{max-height:100px;max-width:100px}
+.link h3{font-size:28px}
+.link p{font-size:17px;color:#475569}
+.link .go{margin-top:auto;font-weight:700;color:var(--g2);font-size:16px}
+.link:hover .go{text-decoration:underline}
+
+/* hud */
+.hud{position:absolute;left:64px;right:64px;bottom:18px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--slate);z-index:5}
+.hud.light{color:#86EFAC}
+.hud .nav{display:flex;align-items:center;gap:10px}
+.hud button{border:0;background:transparent;color:inherit;cursor:pointer;font-size:22px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;transition:transform .15s,background .2s}
+.hud button:hover{background:rgba(34,197,94,.2);transform:scale(1.15)}
+#count{font-variant-numeric:tabular-nums}
+#prog{position:fixed;left:0;bottom:0;height:4px;background:linear-gradient(90deg,#22C55E,#16A34A);box-shadow:0 0 10px rgba(34,197,94,.5);width:0;transition:width .45s cubic-bezier(.2,.8,.2,1);z-index:20}
+#zoom{position:fixed;inset:0;background:rgba(3,18,10,.92);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}
+#zoom.on{display:flex}
+#zoom img{max-width:94vw;max-height:94vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{height:auto;overflow:visible;background:#fff}
+  #stage{position:static;transform:none;width:1280px;height:auto;overflow:visible}
+  .slide{position:relative;opacity:1;visibility:visible;transform:none!important;width:1280px;height:720px;break-after:page;overflow:hidden;transition:none!important;animation:none!important}
+  .step{opacity:1!important;visibility:visible!important;transform:none!important}
+  .hud,#prog,#zoom{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+</defs></svg>
+
+<main id="stage">
+
+<!-- 1. CAPA -->
+<section class="slide cover" data-theme="dark">
+  <img class="hills" src="assets/hills.jpg" alt="">
+  <div class="orb a"></div><div class="orb b"></div>
+  <img class="ufc" src="assets/ufc-logo.png" alt="Universidade Federal do Ceará">
+  <div class="book" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-book"/></svg></div>
+  <div class="content">
+    <span class="tag">Sprint 2 · 24/09 — 08/10</span>
+    <h1>Sprint 2<br><span>Review</span></h1>
+    <p class="sub">LivroCMEI — Sistema de Gerenciamento de Acervo</p>
+    <div class="rule"></div>
+    <p class="team">Cícero Higor · Daniel · Maria Camila · José Luís · Wenderson</p>
+    <p class="inst">UFC Campus Quixadá · Projeto Integrado I</p>
+  </div>
+  <p class="hint">Use ← → para avançar · F tela cheia · clique nas telas para ampliar</p>
+</section>
+
+<!-- 2. O QUE FOI FEITO -->
+<section class="slide">
+  <h2 class="title">O que foi feito</h2>
+  <p class="lead">Sprint 2 · <b>12 histórias de usuário</b> entregues e validadas</p>
+  <div class="matrix">
+    <div class="mrow step">
+      <div class="rlabel"><svg viewBox="0 0 24 24"><use href="#i-book"/></svg>Livro</div>
+      <div class="card hu"><span class="id">HU02</span><h3>Editar Livro</h3><span class="who">José Luís, Maria Camila</span><span class="ok">✓ Concluído</span></div>
+      <div class="card hu"><span class="id">HU03</span><h3>Excluir Livro</h3><span class="who">José Luís, Maria Camila</span><span class="ok">✓ Concluído</span></div>
+      <div class="card hu"><span class="id">HU04</span><h3>Desativar Livro</h3><span class="who">José Luís, Maria Camila</span><span class="ok">✓ Concluído</span></div>
+      <div class="card hu"><span class="id">HU06</span><h3>Ativar Livro</h3><span class="who">José Luís, Maria Camila</span><span class="ok">✓ Concluído</span></div>
+    </div>
+    <div class="mrow step">
+      <div class="rlabel"><svg viewBox="0 0 24 24"><use href="#i-user"/></svg>Professor</div>
+      <div class="card hu"><span class="id">HU08</span><h3>Editar Professor</h3><span class="who">Wenderson, Maria Camila</span><span class="ok">✓ Concluído</span></div>
+      <div class="card hu"><span class="id">HU10</span><h3>Excluir Professor</h3><span class="who">Wenderson, Maria Camila</span><span class="ok">✓ Concluído</span></div>
+      <div class="card hu"><span class="id">HU11</span><h3>Desativar Professor</h3><span class="who">Wenderson, Maria Camila</span><span class="ok">✓ Concluído</span></div>
+      <div class="card hu"><span class="id">HU12</span><h3>Ativar Professor</h3><span class="who">Wenderson, Maria Camila</span><span class="ok">✓ Concluído</span></div>
+    </div>
+    <div class="mrow step">
+      <div class="rlabel"><svg viewBox="0 0 24 24"><use href="#i-users"/></svg>Turma</div>
+      <div class="card hu"><span class="id">HU14</span><h3>Editar Turma</h3><span class="who">Wenderson, Daniel</span><span class="ok">✓ Concluído</span></div>
+      <div class="card hu"><span class="id">HU16</span><h3>Excluir Turma</h3><span class="who">Wenderson, Daniel</span><span class="ok">✓ Concluído</span></div>
+      <div class="card hu"><span class="id">HU17</span><h3>Desativar Turma</h3><span class="who">Wenderson, Daniel</span><span class="ok">✓ Concluído</span></div>
+      <div class="card hu"><span class="id">HU18</span><h3>Ativar Turma</h3><span class="who">Wenderson, Daniel</span><span class="ok">✓ Concluído</span></div>
+    </div>
+  </div>
+  <p class="notes">12 histórias de usuário entregues: editar, excluir, desativar e ativar para Livro, Professor e Turma.</p>
+</section>
+
+<!-- 3. LIVRO -->
+<section class="slide">
+  <h2 class="title">Livro — <em>Comprovação</em></h2>
+  <p class="lead">Telas do sistema em funcionamento</p>
+  <div class="shots">
+    <div class="shot step"><span class="chip">Consultar</span><div class="frame"><img src="assets/livro-consultar.jpg" alt="Tela Gerenciar livros"></div></div>
+    <div class="shot step"><span class="chip">Cadastrar</span><div class="frame"><img src="assets/livro-cadastrar.jpg" alt="Tela Adicionar livro"></div></div>
+  </div>
+</section>
+
+<!-- 4. PROFESSOR -->
+<section class="slide">
+  <h2 class="title">Professor — <em>Comprovação</em></h2>
+  <p class="lead">Telas do sistema em funcionamento</p>
+  <div class="shots">
+    <div class="shot step"><span class="chip">Consultar</span><div class="frame"><img src="assets/professor-consultar.jpg" alt="Tela Gerenciar professores"></div></div>
+    <div class="shot step"><span class="chip">Cadastrar</span><div class="frame"><img src="assets/professor-cadastrar.jpg" alt="Tela Adicionar professor"></div></div>
+  </div>
+</section>
+
+<!-- 5. TURMA -->
+<section class="slide">
+  <h2 class="title">Turma — <em>Comprovação</em></h2>
+  <p class="lead">Telas do sistema em funcionamento</p>
+  <div class="shots">
+    <div class="shot step"><span class="chip">Consultar</span><div class="frame"><img src="assets/turma-consultar.jpg" alt="Tela Gerenciar turmas"></div></div>
+    <div class="shot step"><span class="chip">Cadastrar</span><div class="frame"><img src="assets/turma-cadastrar.jpg" alt="Tela Adicionar turma"></div></div>
+  </div>
+</section>
+
+<!-- 6. VALIDAÇÃO -->
+<section class="slide">
+  <h2 class="title">Comprovação — <em>Validação</em></h2>
+  <p class="lead">Validação das telas com a equipe em reunião</p>
+  <div class="valid">
+    <div class="frame step"><img src="assets/validacao.png" alt="Reunião de validação no Google Meet com tela de Adicionar professor"></div>
+    <div class="side">
+      <div class="card step"><h3>Reunião no Google Meet</h3><p>Fluxos demonstrados ao vivo, com compartilhamento de tela.</p></div>
+      <div class="card step"><h3>Tela validada</h3><p>Exemplo: cadastro de professor (Adicionar professor).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. PRÓXIMA SPRINT -->
+<section class="slide next">
+  <h2 class="title">O que será feito na <em>próxima Sprint</em></h2>
+  <p class="lead">&nbsp;</p>
+  <div class="next-banner step"><b>Sprint 3</b> 08/10 — 28/10 · nenhum card da Sprint 2 ficou pendente</div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:22px">
+    <div class="card hu step"><span class="id">HU19</span><h3>Realizar Empréstimo</h3><span class="who">José Luís, Maria Camila</span><span class="ok">Backlog</span></div>
+    <div class="card hu step"><span class="id">HU20</span><h3>Cancelar Empréstimo</h3><span class="who">José Luís, Maria Camila</span><span class="ok">Backlog</span></div>
+    <div class="card hu step"><span class="id">HU21</span><h3>Consultar Empréstimo</h3><span class="who">José Luís, Daniel</span><span class="ok">Backlog</span></div>
+  </div>
+</section>
+
+<!-- 8. LINKS -->
+<section class="slide">
+  <h2 class="title">Links <em>importantes</em></h2>
+  <div class="links">
+    <a class="card link step" href="https://www.figma.com/design/zCjeqYcAfrxgUintZ49yRg/Bibilioteca?node-id=45-353&p=f&t=zElC7v3T0rGqDbzw-0" target="_blank" rel="noopener">
+      <div class="ico"><img src="assets/figma.png" alt="Figma"></div><h3>Figma</h3><p>Protótipo de alta fidelidade e telas validadas</p><span class="go">Abrir ↗</span></a>
+    <a class="card link step" href="https://github.com/cicerocarnauba/projeto-integrado-1" target="_blank" rel="noopener">
+      <div class="ico"><img src="assets/github.png" alt="GitHub"></div><h3>GitHub</h3><p>Repositório de código-fonte do projeto</p><span class="go">Abrir ↗</span></a>
+    <a class="card link step" href="https://app.clickup.com/90171440687/v/li/901716871610" target="_blank" rel="noopener">
+      <div class="ico"><img src="assets/clickup.png" alt="ClickUp"></div><h3>ClickUp</h3><p>Gestão das sprints e das tarefas</p><span class="go">Abrir ↗</span></a>
+  </div>
+</section>
+
+<div class="hud" id="hud">
+  <span>LivroCMEI · Sprint 2 Review · UFC Quixadá</span>
+  <span class="nav"><button id="prev" aria-label="Slide anterior">‹</button><span id="count">1 / 8</span><button id="next" aria-label="Próximo slide">›</button></span>
+</div>
+</main>
+
+<div id="prog"></div>
+<div id="zoom" role="dialog" aria-label="Imagem ampliada"><img alt=""></div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage'), slides=[].slice.call(document.querySelectorAll('.slide'));
+  var count=document.getElementById('count'), prog=document.getElementById('prog'), hud=document.getElementById('hud');
+  var zoom=document.getElementById('zoom'), zimg=zoom.querySelector('img');
+  var cur=0, stepIdx=0;
+
+  function fit(){stage.style.setProperty('--s',Math.min(innerWidth/1280,innerHeight/720))}
+  function steps(s){return [].slice.call(s.querySelectorAll('.step'))}
+  function apply(){
+    var st=steps(slides[cur]);
+    st.forEach(function(el,i){el.classList.toggle('visible',i<stepIdx)});
+    var frac=st.length?stepIdx/st.length:0;
+    prog.style.width=Math.min(100,(cur+frac)/(slides.length-1)*100)+'%';
+  }
+  function go(n,back){
+    n=Math.max(0,Math.min(slides.length-1,n)); cur=n;
+    slides.forEach(function(el,k){el.classList.toggle('active',k===n);el.classList.toggle('before',k<n)});
+    stepIdx=back?steps(slides[n]).length:0;
+    hud.classList.toggle('light',slides[n].dataset.theme==='dark');
+    count.textContent=(n+1)+' / '+slides.length;
+    apply(); history.replaceState(null,'','#'+(n+1));
+  }
+  function next(){
+    if(stepIdx<steps(slides[cur]).length){stepIdx++;apply()}
+    else if(cur<slides.length-1)go(cur+1);
+  }
+  function prev(){
+    if(stepIdx>0){stepIdx--;apply()}
+    else if(cur>0)go(cur-1,true);
+  }
+  function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+
+  document.getElementById('next').onclick=next;
+  document.getElementById('prev').onclick=prev;
+  document.addEventListener('keydown',function(e){
+    if(zoom.classList.contains('on')){if(e.key==='Escape')zoom.classList.remove('on');return}
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '){e.preventDefault();e.shiftKey&&k==='ArrowRight'?go(cur+1):next()}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();e.shiftKey&&k==='ArrowLeft'?go(cur-1):prev()}
+    else if(k==='Home')go(0); else if(k==='End')go(slides.length-1);
+    else if(k==='f'||k==='F')fs();
+  });
+  var tx=null;
+  document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(tx===null)return; var d=e.changedTouches[0].clientX-tx; tx=null;
+    if(Math.abs(d)>50)d<0?next():prev();
+  });
+  [].forEach.call(document.querySelectorAll('.frame img'),function(img){
+    img.addEventListener('click',function(e){e.stopPropagation();zimg.src=img.src;zoom.classList.add('on')});
+  });
+  zoom.onclick=function(){zoom.classList.remove('on')};
+  addEventListener('resize',fit); fit();
+  var h=parseInt(location.hash.slice(1),10); go(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>
