@@ -38,32 +38,166 @@ h2.title em{font-style:normal;color:var(--g2)}
 h3{font-size:21px;line-height:1.25;font-weight:700}
 
 /* cover */
-.cover{padding:0;background:linear-gradient(135deg,#052E16 0%,#14532D 55%,#166534 100%);color:#fff;overflow:hidden}
-.cover .hills{position:absolute;left:0;right:0;bottom:0;height:300px;object-fit:cover;object-position:bottom;opacity:.18;mix-blend-mode:luminosity}
-.cover .orb{position:absolute;border-radius:50%;filter:blur(2px);animation:drift 7s ease-in-out infinite}
-.cover .orb.a{width:520px;height:520px;right:-120px;top:-160px;background:radial-gradient(circle,rgba(34,197,94,.45),transparent 68%)}
-.cover .orb.b{width:380px;height:380px;right:140px;bottom:-170px;background:radial-gradient(circle,rgba(134,239,172,.28),transparent 68%);animation-delay:-3s}
-.cover .ufc{position:absolute;left:76px;top:52px;height:62px;opacity:.95}
-.cover .content{position:absolute;left:76px;top:170px;max-width:760px}
-.cover .tag{display:inline-block;background:rgba(34,197,94,.18);border:1.5px solid rgba(134,239,172,.5);color:#BBF7D0;
-  font-weight:700;font-size:15px;letter-spacing:.08em;padding:6px 18px;border-radius:999px;margin-bottom:24px}
-.cover h1{font-size:76px;line-height:1.04;font-weight:800;letter-spacing:-.03em;margin-bottom:14px}
-.cover h1 span{color:#4ADE80}
-.cover .sub{font-size:24px;color:#DCFCE7;margin-bottom:34px;font-weight:400}
-.cover .rule{width:100%;max-width:560px;height:1.5px;background:rgba(187,247,208,.3);margin-bottom:24px}
-.cover .team{font-size:19px;font-weight:600;color:#fff;margin-bottom:8px}
-.cover .inst{font-size:15px;color:#A7F3D0;letter-spacing:.04em}
-.cover .hint{position:absolute;left:76px;bottom:62px;font-size:13px;color:#86EFAC;opacity:.8}
-.cover .book{position:absolute;right:120px;top:210px;width:330px;height:330px;border-radius:50%;
-  background:linear-gradient(145deg,#22C55E,#15803D);box-shadow:0 30px 70px -10px rgba(0,0,0,.5),0 0 90px rgba(34,197,94,.35);
-  display:grid;place-items:center;animation:breathe 5s ease-in-out infinite}
-.cover .book svg{width:170px;height:170px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.cover.active .tag{animation:fadeDown .5s both}
-.cover.active h1{animation:fadeDown .55s .06s both}
-.cover.active .sub{animation:rise .55s .12s both}
-.cover.active .rule{animation:rise .55s .18s both}
-.cover.active .team,.cover.active .inst{animation:rise .55s .24s both}
-.cover.active .book{animation:pop .75s cubic-bezier(.34,1.56,.64,1) both,breathe 5s 1s ease-in-out infinite}
+.cover{
+  padding:0;
+  background:#ffffff;
+  color:var(--tx);
+  overflow:hidden;
+}
+.cover-bg-shapes{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+.cover-header{
+  position:absolute;
+  left:76px;
+  top:44px;
+  z-index:2;
+}
+.cover-ufc{
+  height:46px;
+  width:auto;
+  display:block;
+  filter:drop-shadow(0 2px 4px rgba(15,23,42,0.06));
+}
+.cover-content{
+  position:absolute;
+  left:76px;
+  top:122px;
+  max-width:630px;
+  z-index:2;
+}
+.cover .accent-bar{
+  width:48px;
+  height:6px;
+  border-radius:999px;
+  background:#16A34A;
+  margin-bottom:16px;
+}
+.cover .badge-sprint{
+  display:inline-flex;
+  align-items:center;
+  background:#ECFDF5;
+  border:1.5px solid #A7F3D0;
+  color:#15803D;
+  font-weight:700;
+  font-size:13.5px;
+  letter-spacing:0.04em;
+  padding:3.5px 14px;
+  border-radius:9999px;
+  margin-bottom:14px;
+  box-shadow:0 1px 3px rgba(22,163,74,0.08);
+}
+.cover h1{
+  font-size:60px;
+  line-height:1.08;
+  font-weight:800;
+  letter-spacing:-0.03em;
+  color:#0F172A;
+  margin-bottom:10px;
+}
+.cover h1 .highlight{
+  color:#16A34A;
+}
+.cover .lead{
+  font-size:20px;
+  line-height:1.4;
+  color:#475569;
+  font-weight:500;
+  margin-bottom:20px;
+}
+.cover .divider{
+  width:100%;
+  max-width:530px;
+  height:1.5px;
+  background:#E2E8F0;
+  margin-bottom:18px;
+}
+.cover .credits{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  max-width:560px;
+}
+.cover .credit-row{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+.cover .credit-label{
+  width:64px;
+  flex-shrink:0;
+  font-size:12.5px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.12em;
+  color:#64748B;
+}
+.cover .credit-val{
+  font-size:15.5px;
+  color:#1E293B;
+  font-weight:600;
+}
+.cover .hint{
+  margin-top:26px;
+  font-size:13px;
+  color:#94A3B8;
+  letter-spacing:0.01em;
+}
+
+/* Material Design 3 open book hero visual */
+.hero-crest{
+  position:absolute;
+  right:100px;
+  top:140px;
+  width:420px;
+  height:420px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+  z-index:2;
+}
+.hero-card{
+  width:320px;
+  height:320px;
+  border-radius:68px;
+  background:linear-gradient(145deg,#22C55E 0%,#16A34A 52%,#15803D 100%);
+  display:grid;
+  place-items:center;
+  color:#ffffff;
+  box-shadow:0 24px 50px -10px rgba(22,163,74,0.40),0 10px 24px -6px rgba(21,128,61,0.24);
+  animation:discBreathe 5s ease-in-out infinite;
+}
+.m3-book{
+  width:185px;
+  height:185px;
+  filter:drop-shadow(0 6px 14px rgba(5,46,22,0.24));
+}
+@keyframes discBreathe{
+  0%,100%{
+    transform:scale(1);
+    box-shadow:0 24px 50px -10px rgba(22,163,74,0.40),0 10px 24px -6px rgba(21,128,61,0.24);
+  }
+  50%{
+    transform:scale(1.045);
+    box-shadow:0 32px 64px -8px rgba(22,163,74,0.52),0 14px 28px -4px rgba(21,128,61,0.30);
+  }
+}
+
+.cover.active .cover-header{animation:fadeDown .48s cubic-bezier(.16,1,.3,1) both}
+.cover.active .accent-bar{animation:fadeDown .5s cubic-bezier(.16,1,.3,1) .04s both}
+.cover.active .badge-sprint{animation:fadeDown .5s cubic-bezier(.16,1,.3,1) .08s both}
+.cover.active h1{animation:fadeDown .55s cubic-bezier(.16,1,.3,1) .12s both}
+.cover.active .lead{animation:rise .55s cubic-bezier(.16,1,.3,1) .16s both}
+.cover.active .divider{animation:rise .55s cubic-bezier(.16,1,.3,1) .20s both}
+.cover.active .credits{animation:rise .55s cubic-bezier(.16,1,.3,1) .24s both}
+.cover.active .hint{animation:rise .55s cubic-bezier(.16,1,.3,1) .28s both}
+.cover.active .hero-card{animation:pop .75s cubic-bezier(.34,1.56,.64,1) both,discBreathe 5s 1s ease-in-out infinite}
 
 /* cards */
 .card{background:#fff;border:1.5px solid #E2E8F0;border-radius:16px;padding:20px;
@@ -157,20 +291,49 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
 <main id="stage">
 
 <!-- 1. CAPA -->
-<section class="slide cover" data-theme="dark">
-  <img class="hills" src="assets/hills.jpg" alt="">
-  <div class="orb a"></div><div class="orb b"></div>
-  <img class="ufc" src="assets/ufc-logo.png" alt="Universidade Federal do Ceará">
-  <div class="book" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-book"/></svg></div>
-  <div class="content">
-    <span class="tag">Sprint 2 · 24/09 — 08/10</span>
-    <h1>Sprint 2<br><span>Review</span></h1>
-    <p class="sub">LivroCMEI — Sistema de Gerenciamento de Acervo</p>
-    <div class="rule"></div>
-    <p class="team">Cícero Higor · Daniel · Maria Camila · José Luís · Wenderson</p>
-    <p class="inst">UFC Campus Quixadá · Projeto Integrado I</p>
+<section class="slide cover" data-title="Capa">
+  <!-- Subtle pastel green organic background waves -->
+  <svg class="cover-bg-shapes" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 940 0 C 960 130 1060 220 1280 230 L 1280 0 Z" fill="#ECFDF5" opacity="0.85" />
+    <path d="M 1030 0 C 1055 95 1130 160 1280 168 L 1280 0 Z" fill="#D1FAE5" opacity="0.65" />
+    <path d="M 1280 340 C 1110 370 940 500 890 720 L 1280 720 Z" fill="#E6F4EA" opacity="0.75" />
+    <path d="M 1280 480 C 1150 510 1040 600 1000 720 L 1280 720 Z" fill="#CEEAD6" opacity="0.65" />
+    <path d="M 1280 600 C 1195 620 1130 670 1110 720 L 1280 720 Z" fill="#BBF7D0" opacity="0.45" />
+  </svg>
+
+  <!-- Top-left: UFC Logo com texto escuro e brasão colorido -->
+  <div class="cover-header">
+    <img class="cover-ufc" src="assets/ufc-logo-dark.png" alt="Universidade Federal do Ceará - Campus Quixadá">
   </div>
-  <p class="hint">Use ← → para avançar · F tela cheia · clique nas telas para ampliar</p>
+
+  <!-- Hero Visual: Ícone de livro aberto do Material Design 3 Google dentro de um squircle verde vibrante -->
+  <div class="hero-crest">
+    <div class="hero-card">
+      <svg class="m3-book" viewBox="0 -960 960 960" fill="currentColor">
+        <path d="M260-320q47 0 91.5 10.5T440-278v-394q-41-24-87-36t-93-12q-36 0-71.5 7T120-692v396q35-12 69.5-18t70.5-6Zm260 42q44-21 88.5-31.5T700-320q36 0 70.5 6t69.5 18v-396q-33-14-68.5-21t-71.5-7q-47 0-93 12t-87 36v394Zm-40 97q-14 0-26.5-3.5T430-194q-39-23-82-34.5T260-240q-42 0-82.5 11T100-198q-21 11-40.5-1T40-234v-482q0-11 5.5-21T62-752q46-24 96-36t102-12q58 0 113.5 15T480-740q51-30 106.5-45T700-800q52 0 102 12t96 36q11 5 16.5 15t5.5 21v482q0 23-19.5 35t-40.5 1q-37-20-77.5-31T700-240q-45 0-88 11.5T530-194q-11 6-23.5 9.5T480-181ZM280-494Zm280-115q0-9 6.5-18.5T581-640q29-10 58-15t61-5q20 0 39.5 2.5T778-651q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-600q-26 0-51 5t-48 13q-18 7-29.5-1T560-609Zm0 220q0-9 6.5-18.5T581-420q29-10 58-15t61-5q20 0 39.5 2.5T778-431q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-380q-26 0-51 4.5T601-363q-18 7-29.5-.5T560-389Zm0-110q0-9 6.5-18.5T581-530q29-10 58-15t61-5q20 0 39.5 2.5T778-541q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-490q-26 0-51 5t-48 13q-18 7-29.5-1T560-499Z"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Left Content -->
+  <div class="cover-content">
+    <div class="accent-bar"></div>
+    <div class="badge-sprint">Sprint 2 · 24/09 — 08/10</div>
+    <h1>Sprint 2 <span class="highlight">Review</span></h1>
+    <p class="lead">LivroCMEI — Sistema de Gerenciamento de Acervo</p>
+    <div class="divider"></div>
+    <div class="credits">
+      <div class="credit-row">
+        <span class="credit-label">Equipe</span>
+        <span class="credit-val">Cícero Higor · Daniel · Maria Camila · José Luís · Wenderson</span>
+      </div>
+      <div class="credit-row">
+        <span class="credit-label">Projeto</span>
+        <span class="credit-val">Projeto Integrado I · UFC Campus Quixadá</span>
+      </div>
+    </div>
+    <p class="hint">Use ← → para avançar · F tela cheia · clique nas telas para ampliar</p>
+  </div>
 </section>
 
 <!-- 2. O QUE FOI FEITO -->
