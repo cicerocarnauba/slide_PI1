@@ -222,17 +222,107 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
 .hu .ok{margin-top:auto;align-self:flex-start;font-size:13px;font-weight:700;color:#166534;background:#DCFCE7;border:1px solid #86EFAC;padding:3px 12px;border-radius:999px}
 
 /* screenshots */
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.shots-4{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
-.shots-4 .shot{display:flex;flex-direction:column;gap:6px}
-.shots-4 .chip{font-size:13px;padding:3px 14px}
-.shots-4 .frame{border-radius:12px;height:200px;display:flex;align-items:center;justify-content:center;background:#06140D}
-.shots-4 .frame img{height:100%;width:100%;object-fit:contain}
+.shots-4{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px 22px;
+}
+.shot-card{
+  background:#ffffff;
+  border:1.5px solid #E2E8F0;
+  border-radius:14px;
+  padding:10px 12px 12px;
+  box-shadow:0 2px 8px -2px rgba(15,23,42,.04);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  transition:transform .24s cubic-bezier(.16,1,.3,1),box-shadow .24s,border-color .24s;
+}
+.shot-card:hover{
+  transform:translateY(-3px);
+  border-color:#86EFAC;
+  box-shadow:0 12px 24px -6px rgba(22,163,74,.15);
+}
+.shot-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.shot-title-group{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.shot-tag{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.04em;
+  padding:2px 8px;
+  border-radius:6px;
+  background:#DCFCE7;
+  color:#15803D;
+  border:1px solid #BBF7D0;
+}
+.shot-title{
+  font-size:16px;
+  font-weight:700;
+  color:#0F172A;
+  margin:0;
+}
+.shot-action{
+  font-size:12px;
+  font-weight:700;
+  padding:2.5px 10px;
+  border-radius:999px;
+  letter-spacing:.02em;
+}
+.action-green{background:#ECFDF5;color:#15803D;border:1px solid #A7F3D0}
+.action-red{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA}
+.action-amber{background:#FFFBEB;color:#92400E;border:1px solid #FDE68A}
 
+.shot-card .frame{
+  border-radius:9px;
+  overflow:hidden;
+  border:1px solid #E2E8F0;
+  height:194px;
+  background:#F8FAFC;
+  position:relative;
+  cursor:zoom-in;
+  box-shadow:none;
+}
+.shot-card .frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .28s ease;
+}
+.shot-card:hover .frame img{
+  transform:scale(1.02);
+}
+.frame-hint{
+  position:absolute;
+  right:8px;
+  bottom:8px;
+  background:rgba(15,23,42,0.72);
+  color:#fff;
+  font-size:11px;
+  font-weight:600;
+  padding:3px 8px;
+  border-radius:5px;
+  backdrop-filter:blur(4px);
+  opacity:0;
+  transition:opacity .2s;
+  pointer-events:none;
+}
+.shot-card .frame:hover .frame-hint{
+  opacity:1;
+}
+
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .shot{display:flex;flex-direction:column;gap:12px}
 .chip{align-self:flex-start;font-weight:700;font-size:16px;color:#fff;background:linear-gradient(135deg,#22C55E,#15803D);padding:6px 20px;border-radius:999px;box-shadow:0 4px 12px rgba(22,163,74,.3)}
-.chip.chip-red{background:linear-gradient(135deg,#EF4444,#B91C1C);box-shadow:0 4px 12px rgba(239,68,68,.3)}
-.chip.chip-amber{background:linear-gradient(135deg,#F59E0B,#D97706);box-shadow:0 4px 12px rgba(245,158,11,.3)}
 .frame{border-radius:14px;overflow:hidden;border:1.5px solid #D1D5DB;box-shadow:0 16px 36px -10px rgba(15,23,42,.28);cursor:zoom-in;
   transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s;background:#0F172A}
 .frame:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 22px 44px -10px rgba(22,163,74,.35)}
@@ -377,36 +467,144 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
 <!-- 3. LIVRO -->
 <section class="slide">
   <h2 class="title">Livro — <em>Comprovação</em></h2>
-  <p class="lead">Sprint 2 · Telas de Editar, Excluir, Desativar e Ativar</p>
+  <p class="lead">Sprint 2 · 4 histórias de usuário entregues</p>
   <div class="shots-4">
-    <div class="shot step"><span class="chip">HU02 · Editar</span><div class="frame"><img src="assets/livro-editar.png" alt="Editar detalhes do livro"></div></div>
-    <div class="shot step"><span class="chip chip-red">HU03 · Excluir</span><div class="frame"><img src="assets/livro-excluir.png" alt="Excluir registro do livro"></div></div>
-    <div class="shot step"><span class="chip chip-amber">HU04 · Desativar</span><div class="frame"><img src="assets/livro-desativar.png" alt="Desativar registro do livro"></div></div>
-    <div class="shot step"><span class="chip">HU06 · Ativar</span><div class="frame"><img src="assets/livro-ativar.png" alt="Ativar livro"></div></div>
+    <div class="shot-card step">
+      <div class="shot-header">
+        <div class="shot-title-group"><span class="shot-tag">HU02</span><h3 class="shot-title">Editar Livro</h3></div>
+        <span class="shot-action action-green">Editar</span>
+      </div>
+      <div class="frame">
+        <img src="assets/livro-editar.png" alt="Editar detalhes do livro" style="object-position:center 15%">
+        <span class="frame-hint">Ampliar ↗</span>
+      </div>
+    </div>
+    <div class="shot-card step">
+      <div class="shot-header">
+        <div class="shot-title-group"><span class="shot-tag">HU03</span><h3 class="shot-title">Excluir Livro</h3></div>
+        <span class="shot-action action-red">Excluir</span>
+      </div>
+      <div class="frame">
+        <img src="assets/livro-excluir.png" alt="Excluir registro do livro" style="object-position:center center">
+        <span class="frame-hint">Ampliar ↗</span>
+      </div>
+    </div>
+    <div class="shot-card step">
+      <div class="shot-header">
+        <div class="shot-title-group"><span class="shot-tag">HU04</span><h3 class="shot-title">Desativar Livro</h3></div>
+        <span class="shot-action action-amber">Desativar</span>
+      </div>
+      <div class="frame">
+        <img src="assets/livro-desativar.png" alt="Desativar registro do livro" style="object-position:center center">
+        <span class="frame-hint">Ampliar ↗</span>
+      </div>
+    </div>
+    <div class="shot-card step">
+      <div class="shot-header">
+        <div class="shot-title-group"><span class="shot-tag">HU06</span><h3 class="shot-title">Ativar Livro</h3></div>
+        <span class="shot-action action-green">Ativar</span>
+      </div>
+      <div class="frame">
+        <img src="assets/livro-ativar.png" alt="Ativar livro" style="object-position:center center">
+        <span class="frame-hint">Ampliar ↗</span>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- 4. PROFESSOR -->
 <section class="slide">
   <h2 class="title">Professor — <em>Comprovação</em></h2>
-  <p class="lead">Sprint 2 · Telas de Editar, Excluir, Desativar e Ativar</p>
+  <p class="lead">Sprint 2 · 4 histórias de usuário entregues</p>
   <div class="shots-4">
-    <div class="shot step"><span class="chip">HU08 · Editar</span><div class="frame"><img src="assets/professor-editar.png" alt="Editar informações do professor"></div></div>
-    <div class="shot step"><span class="chip chip-red">HU10 · Excluir</span><div class="frame"><img src="assets/professor-excluir.png" alt="Excluir registro do professor"></div></div>
-    <div class="shot step"><span class="chip chip-amber">HU11 · Desativar</span><div class="frame"><img src="assets/professor-desativar.png" alt="Desativar registro do professor"></div></div>
-    <div class="shot step"><span class="chip">HU12 · Ativar</span><div class="frame"><img src="assets/professor-ativar.png" alt="Ativar registro do professor"></div></div>
+    <div class="shot-card step">
+      <div class="shot-header">
+        <div class="shot-title-group"><span class="shot-tag">HU08</span><h3 class="shot-title">Editar Professor</h3></div>
+        <span class="shot-action action-green">Editar</span>
+      </div>
+      <div class="frame">
+        <img src="assets/professor-editar.png" alt="Editar informações do professor" style="object-position:center 15%">
+        <span class="frame-hint">Ampliar ↗</span>
+      </div>
+    </div>
+    <div class="shot-card step">
+      <div class="shot-header">
+        <div class="shot-title-group"><span class="shot-tag">HU10</span><h3 class="shot-title">Excluir Professor</h3></div>
+        <span class="shot-action action-red">Excluir</span>
+      </div>
+      <div class="frame">
+        <img src="assets/professor-excluir.png" alt="Excluir registro do professor" style="object-position:center center">
+        <span class="frame-hint">Ampliar ↗</span>
+      </div>
+    </div>
+    <div class="shot-card step">
+      <div class="shot-header">
+        <div class="shot-title-group"><span class="shot-tag">HU11</span><h3 class="shot-title">Desativar Professor</h3></div>
+        <span class="shot-action action-amber">Desativar</span>
+      </div>
+      <div class="frame">
+        <img src="assets/professor-desativar.png" alt="Desativar registro do professor" style="object-position:center center">
+        <span class="frame-hint">Ampliar ↗</span>
+      </div>
+    </div>
+    <div class="shot-card step">
+      <div class="shot-header">
+        <div class="shot-title-group"><span class="shot-tag">HU12</span><h3 class="shot-title">Ativar Professor</h3></div>
+        <span class="shot-action action-green">Ativar</span>
+      </div>
+      <div class="frame">
+        <img src="assets/professor-ativar.png" alt="Ativar registro do professor" style="object-position:center center">
+        <span class="frame-hint">Ampliar ↗</span>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- 5. TURMA -->
 <section class="slide">
   <h2 class="title">Turma — <em>Comprovação</em></h2>
-  <p class="lead">Sprint 2 · Telas de Editar, Excluir, Desativar e Ativar</p>
+  <p class="lead">Sprint 2 · 4 histórias de usuário entregues</p>
   <div class="shots-4">
-    <div class="shot step"><span class="chip">HU14 · Editar</span><div class="frame"><img src="assets/turma-editar.png" alt="Editar detalhes da turma"></div></div>
-    <div class="shot step"><span class="chip chip-red">HU16 · Excluir</span><div class="frame"><img src="assets/turma-excluir.png" alt="Excluir registro da turma"></div></div>
-    <div class="shot step"><span class="chip chip-amber">HU17 · Desativar</span><div class="frame"><img src="assets/turma-desativar.png" alt="Desativar registro da turma"></div></div>
-    <div class="shot step"><span class="chip">HU18 · Ativar</span><div class="frame"><img src="assets/turma-ativar.png" alt="Ativar registro da turma"></div></div>
+    <div class="shot-card step">
+      <div class="shot-header">
+        <div class="shot-title-group"><span class="shot-tag">HU14</span><h3 class="shot-title">Editar Turma</h3></div>
+        <span class="shot-action action-green">Editar</span>
+      </div>
+      <div class="frame">
+        <img src="assets/turma-editar.png" alt="Editar detalhes da turma" style="object-position:center 15%">
+        <span class="frame-hint">Ampliar ↗</span>
+      </div>
+    </div>
+    <div class="shot-card step">
+      <div class="shot-header">
+        <div class="shot-title-group"><span class="shot-tag">HU16</span><h3 class="shot-title">Excluir Turma</h3></div>
+        <span class="shot-action action-red">Excluir</span>
+      </div>
+      <div class="frame">
+        <img src="assets/turma-excluir.png" alt="Excluir registro da turma" style="object-position:center center">
+        <span class="frame-hint">Ampliar ↗</span>
+      </div>
+    </div>
+    <div class="shot-card step">
+      <div class="shot-header">
+        <div class="shot-title-group"><span class="shot-tag">HU17</span><h3 class="shot-title">Desativar Turma</h3></div>
+        <span class="shot-action action-amber">Desativar</span>
+      </div>
+      <div class="frame">
+        <img src="assets/turma-desativar.png" alt="Desativar registro da turma" style="object-position:center center">
+        <span class="frame-hint">Ampliar ↗</span>
+      </div>
+    </div>
+    <div class="shot-card step">
+      <div class="shot-header">
+        <div class="shot-title-group"><span class="shot-tag">HU18</span><h3 class="shot-title">Ativar Turma</h3></div>
+        <span class="shot-action action-green">Ativar</span>
+      </div>
+      <div class="frame">
+        <img src="assets/turma-ativar.png" alt="Ativar registro da turma" style="object-position:center center">
+        <span class="frame-hint">Ampliar ↗</span>
+      </div>
+    </div>
   </div>
 </section>
 
