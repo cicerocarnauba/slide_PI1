@@ -1,0 +1,182 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="prtHgNgQTEPvFCAcTncT" name="Página-1">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" plantUmlData="{&#xa;  &quot;data&quot;: &quot;@startuml\ntitle Diagrama de Atividades - Cancelar Empréstimo (RF13)\n\n|Bibliotecária|\nstart\n:Acessa Histórico de Empréstimos;\n:Seleciona um Empréstimo com status \&quot;PENDENTE\&quot;;\n:Aciona a opção \&quot;Cancelar Empréstimo\&quot;;\n\n|Sistema|\n:Solicita confirmação;\n|Bibliotecária|\nif (Confirma cancelamento?) then (Sim)\n  |Sistema|\n  :Identifica a quantidade ainda pendente de cada item;\n  :Deduz essa quantidade da \&quot;Quantidade Emprestada\&quot; dos respectivos Livros;\n  :Altera o status do Empréstimo para \&quot;CANCELADO\&quot; (RN07);\n  :Exibe mensagem \&quot;Empréstimo cancelado com sucesso\&quot;;\nelse (Não)\n  |Sistema|\n  :Aborta operação;\nendif\n\n|Bibliotecária|\nstop\n@enduml&quot;,&#xa;  &quot;config&quot;: null&#xa;}" id="sadSMgzHCuwaMxAzzkqH-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry height="680" width="1031" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Bibliotecária" plantUmlId="lane_37" plantUmlBaseStyle="swimlane;collapsible=0;startSize=30;fillColor=none;swimlaneFillColor=none;strokeColor=#181818;strokeWidth=1.5;fontColor=#000000;fontSize=18;fontStyle=0;html=1;" plantUmlBaseValue="Bibliotecária" id="sadSMgzHCuwaMxAzzkqH-2">
+          <mxCell parent="sadSMgzHCuwaMxAzzkqH-1" style="swimlane;collapsible=0;startSize=30;fillColor=none;swimlaneFillColor=none;strokeColor=#181818;strokeWidth=1.5;fontColor=#000000;fontSize=18;fontStyle=0;html=1;" vertex="1">
+            <mxGeometry height="640" width="319" x="305.5" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="sadSMgzHCuwaMxAzzkqH-33" parent="sadSMgzHCuwaMxAzzkqH-2" style="shape=note;strokeWidth=2;fontSize=14;size=20;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;span style=&quot;font-size: 11px;&quot;&gt;Confirma cancelamento?&lt;/span&gt;" vertex="1">
+          <mxGeometry height="36" width="114.5" x="34.5" y="218" as="geometry" />
+        </mxCell>
+        <UserObject label="Sistema" plantUmlId="lane_38" plantUmlBaseStyle="swimlane;collapsible=0;startSize=30;fillColor=none;swimlaneFillColor=none;strokeColor=#181818;strokeWidth=1.5;fontColor=#000000;fontSize=18;fontStyle=0;html=1;" plantUmlBaseValue="Sistema" id="sadSMgzHCuwaMxAzzkqH-3">
+          <mxCell parent="sadSMgzHCuwaMxAzzkqH-1" style="swimlane;collapsible=0;startSize=30;swimlaneFillColor=none;strokeWidth=1.5;fontSize=18;fontStyle=0;html=1;" vertex="1">
+            <mxGeometry height="640" width="396.5" x="624.5" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="sadSMgzHCuwaMxAzzkqH-44" edge="1" parent="sadSMgzHCuwaMxAzzkqH-3" source="sadSMgzHCuwaMxAzzkqH-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="sadSMgzHCuwaMxAzzkqH-42">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Aborta operação" plantUmlId="action_29" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Aborta operação" id="sadSMgzHCuwaMxAzzkqH-24">
+          <mxCell parent="sadSMgzHCuwaMxAzzkqH-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="108" x="195.5" y="290" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Solicita confirmação" plantUmlId="action_10" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Solicita confirmação" id="sadSMgzHCuwaMxAzzkqH-12">
+          <mxCell parent="sadSMgzHCuwaMxAzzkqH-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="132" x="155.5" y="240" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Identifica a quantidade ainda pendente de cada item" plantUmlId="action_19" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Identifica a quantidade ainda pendente de cada item" id="sadSMgzHCuwaMxAzzkqH-16">
+          <mxCell parent="sadSMgzHCuwaMxAzzkqH-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="309" x="25.5" y="350" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Deduz essa quantidade da &quot;Quantidade Emprestada&quot; dos respectivos Livros" plantUmlId="action_20" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Deduz essa quantidade da &quot;Quantidade Emprestada&quot; dos respectivos Livros" id="sadSMgzHCuwaMxAzzkqH-17">
+          <mxCell parent="sadSMgzHCuwaMxAzzkqH-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="356.5" x="1.75" y="412" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_21" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;" plantUmlBaseValue="" id="sadSMgzHCuwaMxAzzkqH-18">
+          <mxCell edge="1" parent="sadSMgzHCuwaMxAzzkqH-3" source="sadSMgzHCuwaMxAzzkqH-16" style="endArrow=classic;endSize=8;strokeColor=#181818;rounded=0;" target="sadSMgzHCuwaMxAzzkqH-17">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="-378" y="378" as="sourcePoint" />
+              <mxPoint x="-378" y="398" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Altera o status do Empréstimo para &quot;CANCELADO&quot;" plantUmlId="action_22" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Altera o status do Empréstimo para &quot;CANCELADO&quot; (RN07)" id="sadSMgzHCuwaMxAzzkqH-19">
+          <mxCell parent="sadSMgzHCuwaMxAzzkqH-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="319" x="20.5" y="474" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_23" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;" plantUmlBaseValue="" id="sadSMgzHCuwaMxAzzkqH-20">
+          <mxCell edge="1" parent="sadSMgzHCuwaMxAzzkqH-3" source="sadSMgzHCuwaMxAzzkqH-17" style="endArrow=classic;endSize=8;strokeColor=#181818;rounded=0;" target="sadSMgzHCuwaMxAzzkqH-19">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="-378" y="434" as="sourcePoint" />
+              <mxPoint x="-378" y="454" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Exibe mensagem &quot;Empréstimo cancelado com sucesso&quot;" plantUmlId="action_24" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Exibe mensagem &quot;Empréstimo cancelado com sucesso&quot;" id="sadSMgzHCuwaMxAzzkqH-21">
+          <mxCell parent="sadSMgzHCuwaMxAzzkqH-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="327" x="16.5" y="538" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_25" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;" plantUmlBaseValue="" id="sadSMgzHCuwaMxAzzkqH-22">
+          <mxCell edge="1" parent="sadSMgzHCuwaMxAzzkqH-3" source="sadSMgzHCuwaMxAzzkqH-19" style="endArrow=classic;endSize=8;strokeColor=#181818;rounded=0;" target="sadSMgzHCuwaMxAzzkqH-21">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="-378" y="490" as="sourcePoint" />
+              <mxPoint x="-378" y="510" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="stop_36" plantUmlBaseStyle="ellipse;shape=endState;fillColor=#222222;strokeColor=#222222;" plantUmlBaseValue="" id="sadSMgzHCuwaMxAzzkqH-42">
+          <mxCell parent="sadSMgzHCuwaMxAzzkqH-3" style="ellipse;shape=endState;fillColor=#222222;strokeColor=#222222;" vertex="1">
+            <mxGeometry height="24" width="24" x="358.25" y="296" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="start_0" plantUmlBaseStyle="ellipse;fillColor=#222222;strokeColor=#222222;" plantUmlBaseValue="" id="sadSMgzHCuwaMxAzzkqH-4">
+          <mxCell parent="sadSMgzHCuwaMxAzzkqH-1" style="ellipse;fillColor=#222222;strokeColor=#222222;" vertex="1">
+            <mxGeometry height="20" width="20" x="469" y="60" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_1" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;" plantUmlBaseValue="" id="sadSMgzHCuwaMxAzzkqH-5">
+          <mxCell edge="1" parent="sadSMgzHCuwaMxAzzkqH-1" source="sadSMgzHCuwaMxAzzkqH-4" style="endArrow=classic;endSize=8;strokeColor=#181818;rounded=0;" target="sadSMgzHCuwaMxAzzkqH-6">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="479" y="80" as="sourcePoint" />
+              <mxPoint x="479" y="100" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Acessa Histórico de Empréstimos" plantUmlId="action_2" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Acessa Histórico de Empréstimos" id="sadSMgzHCuwaMxAzzkqH-6">
+          <mxCell parent="sadSMgzHCuwaMxAzzkqH-1" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="203" x="377.5" y="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_3" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;" plantUmlBaseValue="" id="sadSMgzHCuwaMxAzzkqH-7">
+          <mxCell edge="1" parent="sadSMgzHCuwaMxAzzkqH-1" source="sadSMgzHCuwaMxAzzkqH-6" style="endArrow=classic;endSize=8;strokeColor=#181818;rounded=0;" target="sadSMgzHCuwaMxAzzkqH-8">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="479" y="136" as="sourcePoint" />
+              <mxPoint x="479" y="156" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Seleciona um Empréstimo com status &quot;PENDENTE&quot;" plantUmlId="action_4" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Seleciona um Empréstimo com status &quot;PENDENTE&quot;" id="sadSMgzHCuwaMxAzzkqH-8">
+          <mxCell parent="sadSMgzHCuwaMxAzzkqH-1" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="291" x="333.5" y="156" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_5" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;" plantUmlBaseValue="" id="sadSMgzHCuwaMxAzzkqH-9">
+          <mxCell edge="1" parent="sadSMgzHCuwaMxAzzkqH-1" source="sadSMgzHCuwaMxAzzkqH-8" style="endArrow=classic;endSize=8;strokeColor=#181818;rounded=0;" target="sadSMgzHCuwaMxAzzkqH-10">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="479" y="192" as="sourcePoint" />
+              <mxPoint x="479" y="212" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Aciona a opção &quot;Cancelar Empréstimo&quot;" plantUmlId="action_6" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Aciona a opção &quot;Cancelar Empréstimo&quot;" id="sadSMgzHCuwaMxAzzkqH-10">
+          <mxCell parent="sadSMgzHCuwaMxAzzkqH-1" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="230" x="364" y="212" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="stop_36" plantUmlBaseStyle="ellipse;shape=endState;fillColor=#222222;strokeColor=#222222;" plantUmlBaseValue="" id="sadSMgzHCuwaMxAzzkqH-29">
+          <mxCell parent="sadSMgzHCuwaMxAzzkqH-1" style="ellipse;shape=endState;fillColor=#222222;strokeColor=#222222;" vertex="1">
+            <mxGeometry height="24" width="24" x="467" y="640" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="sadSMgzHCuwaMxAzzkqH-30" edge="1" parent="sadSMgzHCuwaMxAzzkqH-1" source="sadSMgzHCuwaMxAzzkqH-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="sadSMgzHCuwaMxAzzkqH-29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sadSMgzHCuwaMxAzzkqH-31" edge="1" parent="sadSMgzHCuwaMxAzzkqH-1" source="sadSMgzHCuwaMxAzzkqH-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.609;entryY=0.006;entryDx=0;entryDy=0;entryPerimeter=0;" target="sadSMgzHCuwaMxAzzkqH-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sadSMgzHCuwaMxAzzkqH-37" edge="1" parent="1" source="sadSMgzHCuwaMxAzzkqH-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="sadSMgzHCuwaMxAzzkqH-24">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="531" y="340.06" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sadSMgzHCuwaMxAzzkqH-38" connectable="0" parent="sadSMgzHCuwaMxAzzkqH-37" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="não" vertex="1">
+          <mxGeometry relative="1" x="-0.934" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sadSMgzHCuwaMxAzzkqH-39" edge="1" parent="1" source="sadSMgzHCuwaMxAzzkqH-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="sadSMgzHCuwaMxAzzkqH-16">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="470.06" y="288.06" />
+              <mxPoint x="470.06" y="400.06" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sadSMgzHCuwaMxAzzkqH-40" connectable="0" parent="sadSMgzHCuwaMxAzzkqH-39" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="sim" vertex="1">
+          <mxGeometry relative="1" x="-0.9007" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sadSMgzHCuwaMxAzzkqH-32" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="" vertex="1">
+          <mxGeometry height="36" width="42" x="510" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="sadSMgzHCuwaMxAzzkqH-34" edge="1" parent="1" source="sadSMgzHCuwaMxAzzkqH-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="sadSMgzHCuwaMxAzzkqH-32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sadSMgzHCuwaMxAzzkqH-41" edge="1" parent="1" source="sadSMgzHCuwaMxAzzkqH-33" style="endArrow=none;dashed=1;html=1;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0;exitY=0;exitDx=104.5;exitDy=10;exitPerimeter=0;" target="sadSMgzHCuwaMxAzzkqH-32" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="490" y="264" as="sourcePoint" />
+            <mxPoint x="530" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

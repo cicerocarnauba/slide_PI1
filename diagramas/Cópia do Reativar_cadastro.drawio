@@ -1,0 +1,217 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="vbKmnYgeGTLLiDLcSpSP">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" plantUmlData="{&#xa;  &quot;data&quot;: &quot;@startuml\ntitle Diagrama de Atividades - Reativar Cadastro (RF06 / RF11)\n\n|Bibliotecária|\nstart\n:Filtra a listagem para exibir registros INATIVOS;\n:Seleciona um Livro ou Professor;\n:Aciona a opção \&quot;Reativar\&quot;;\n\n|Sistema|\nif (O registro é de um Livro? (RF06)) then (Sim)\n  :Solicita a nova Quantidade Total de Cópias;\n  \n  |Bibliotecária|\n  :Informa a quantidade;\n  \n  |Sistema|\n  :Valida se Quantidade &gt; 0 (RN03);\n  if (Quantidade válida?) then (Não)\n    :Exibe erro \&quot;Quantidade deve ser maior que zero\&quot;;\n    stop\n  else (Sim)\n    :Atualiza a Quantidade Total;\n  endif\nelse (Não - É Professor (RF11))\nendif\n\n:Altera o status do registro para \&quot;ATIVO\&quot;;\n:Salva as alterações no banco de dados;\n:Exibe mensagem de sucesso;\n\n|Bibliotecária|\n:Visualiza o registro disponível novamente para operações;\nstop\n@enduml&quot;,&#xa;  &quot;config&quot;: null&#xa;}" id="WSKdlDS_lDXYW0EPCncb-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry height="830" width="836" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Bibliotecária" plantUmlId="lane_42" plantUmlBaseStyle="swimlane;collapsible=0;startSize=30;fillColor=none;swimlaneFillColor=none;strokeColor=#181818;strokeWidth=1.5;fontColor=#000000;fontSize=18;fontStyle=0;html=1;" plantUmlBaseValue="Bibliotecária" id="WSKdlDS_lDXYW0EPCncb-2">
+          <mxCell parent="WSKdlDS_lDXYW0EPCncb-1" style="swimlane;collapsible=0;startSize=30;fillColor=none;swimlaneFillColor=none;strokeColor=#181818;strokeWidth=1.5;fontColor=#000000;fontSize=18;fontStyle=0;html=1;" vertex="1">
+            <mxGeometry height="800" width="342" y="20" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-51" edge="1" parent="WSKdlDS_lDXYW0EPCncb-2" source="WSKdlDS_lDXYW0EPCncb-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="WSKdlDS_lDXYW0EPCncb-50">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Visualiza o registro disponível novamente para operações" plantUmlId="action_39" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Visualiza o registro disponível novamente para operações" id="WSKdlDS_lDXYW0EPCncb-32">
+          <mxCell parent="WSKdlDS_lDXYW0EPCncb-2" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="292" x="20" y="680" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Informa a quantidade" plantUmlId="action_14" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Informa a quantidade" id="WSKdlDS_lDXYW0EPCncb-14">
+          <mxCell parent="WSKdlDS_lDXYW0EPCncb-2" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="135" x="129.5" y="250" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="selceiona a opção &quot;Ativar&quot;" plantUmlId="action_6" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Aciona a opção &quot;Reativar&quot;" id="WSKdlDS_lDXYW0EPCncb-10">
+          <mxCell parent="WSKdlDS_lDXYW0EPCncb-2" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="159" x="86.5" y="200" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-42" edge="1" parent="WSKdlDS_lDXYW0EPCncb-2" source="WSKdlDS_lDXYW0EPCncb-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="WSKdlDS_lDXYW0EPCncb-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Seleciona um Livro ou Professor" plantUmlId="action_4" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Seleciona um Livro ou Professor" id="WSKdlDS_lDXYW0EPCncb-8">
+          <mxCell parent="WSKdlDS_lDXYW0EPCncb-2" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="197" x="67.5" y="140" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-41" edge="1" parent="WSKdlDS_lDXYW0EPCncb-2" source="WSKdlDS_lDXYW0EPCncb-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="WSKdlDS_lDXYW0EPCncb-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Filtra a listagem para exibir registros INATIVOS" plantUmlId="action_2" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Filtra a listagem para exibir registros INATIVOS" id="WSKdlDS_lDXYW0EPCncb-6">
+          <mxCell parent="WSKdlDS_lDXYW0EPCncb-2" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="273" x="29.5" y="72" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="start_0" plantUmlBaseStyle="ellipse;fillColor=#222222;strokeColor=#222222;" plantUmlBaseValue="" id="WSKdlDS_lDXYW0EPCncb-4">
+          <mxCell parent="WSKdlDS_lDXYW0EPCncb-2" style="ellipse;fillColor=#222222;strokeColor=#222222;" vertex="1">
+            <mxGeometry height="20" width="20" x="156" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_1" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;" plantUmlBaseValue="" id="WSKdlDS_lDXYW0EPCncb-5">
+          <mxCell edge="1" parent="WSKdlDS_lDXYW0EPCncb-2" source="WSKdlDS_lDXYW0EPCncb-4" style="endArrow=classic;endSize=8;strokeColor=#181818;rounded=0;" target="WSKdlDS_lDXYW0EPCncb-6">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="199" y="50" as="sourcePoint" />
+              <mxPoint x="199" y="70" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="stop_25" plantUmlBaseStyle="ellipse;shape=endState;fillColor=#222222;strokeColor=#222222;" plantUmlBaseValue="" id="WSKdlDS_lDXYW0EPCncb-50">
+          <mxCell parent="WSKdlDS_lDXYW0EPCncb-2" style="ellipse;shape=endState;fillColor=#222222;strokeColor=#222222;" vertex="1">
+            <mxGeometry height="24" width="24" x="154" y="770" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Sistema" plantUmlId="lane_43" plantUmlBaseStyle="swimlane;collapsible=0;startSize=30;fillColor=none;swimlaneFillColor=none;strokeColor=#181818;strokeWidth=1.5;fontColor=#000000;fontSize=18;fontStyle=0;html=1;" plantUmlBaseValue="Sistema" id="WSKdlDS_lDXYW0EPCncb-3">
+          <mxCell parent="WSKdlDS_lDXYW0EPCncb-1" style="swimlane;collapsible=0;startSize=30;fillColor=none;swimlaneFillColor=none;strokeColor=#181818;strokeWidth=1.5;fontColor=#000000;fontSize=18;fontStyle=0;html=1;" vertex="1">
+            <mxGeometry height="800" width="478" x="342" y="20" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-64" edge="1" parent="WSKdlDS_lDXYW0EPCncb-3" source="WSKdlDS_lDXYW0EPCncb-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="WSKdlDS_lDXYW0EPCncb-63">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Valida se Quantidade &gt; 0 (RN03)" plantUmlId="action_18" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Valida se Quantidade &gt; 0 (RN03)" id="WSKdlDS_lDXYW0EPCncb-16">
+          <mxCell parent="WSKdlDS_lDXYW0EPCncb-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="193" x="192.5" y="310" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Exibe mensagem de sucesso" plantUmlId="action_35" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Exibe mensagem de sucesso" id="WSKdlDS_lDXYW0EPCncb-30">
+          <mxCell parent="WSKdlDS_lDXYW0EPCncb-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="181" x="164.5" y="680" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-46" edge="1" parent="WSKdlDS_lDXYW0EPCncb-3" source="WSKdlDS_lDXYW0EPCncb-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="WSKdlDS_lDXYW0EPCncb-30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Salva as alterações no banco de dados" plantUmlId="action_33" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Salva as alterações no banco de dados" id="WSKdlDS_lDXYW0EPCncb-28">
+          <mxCell parent="WSKdlDS_lDXYW0EPCncb-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="237" x="136.5" y="620" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-45" edge="1" parent="WSKdlDS_lDXYW0EPCncb-3" source="WSKdlDS_lDXYW0EPCncb-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="WSKdlDS_lDXYW0EPCncb-28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Altera o status do registro para &quot;ATIVO&quot;" plantUmlId="action_31" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Altera o status do registro para &quot;ATIVO&quot;" id="WSKdlDS_lDXYW0EPCncb-26">
+          <mxCell parent="WSKdlDS_lDXYW0EPCncb-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="229" x="140.5" y="560" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-55" parent="WSKdlDS_lDXYW0EPCncb-3" style="shape=note;strokeWidth=2;fontSize=14;size=20;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;span style=&quot;font-size: 11px;&quot;&gt;o registro é de um livro?&lt;/span&gt;" vertex="1">
+          <mxGeometry height="36" width="127.5" x="328" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-58" edge="1" parent="WSKdlDS_lDXYW0EPCncb-3" source="WSKdlDS_lDXYW0EPCncb-52" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="WSKdlDS_lDXYW0EPCncb-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-60" connectable="0" parent="WSKdlDS_lDXYW0EPCncb-58" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="sim" vertex="1">
+          <mxGeometry relative="1" x="0.4929" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-52" parent="WSKdlDS_lDXYW0EPCncb-3" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="" vertex="1">
+          <mxGeometry height="36" width="42" x="268" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-56" edge="1" parent="WSKdlDS_lDXYW0EPCncb-3" source="WSKdlDS_lDXYW0EPCncb-55" style="endArrow=none;dashed=1;html=1;rounded=0;entryX=1;entryY=0;entryDx=0;entryDy=0;exitX=0.014;exitY=0.772;exitDx=0;exitDy=0;exitPerimeter=0;" target="WSKdlDS_lDXYW0EPCncb-52" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="-32" y="320" as="sourcePoint" />
+            <mxPoint x="-52" y="356" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-57" edge="1" parent="WSKdlDS_lDXYW0EPCncb-3" source="WSKdlDS_lDXYW0EPCncb-52" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="WSKdlDS_lDXYW0EPCncb-26">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="448" y="208" />
+              <mxPoint x="448" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-59" connectable="0" parent="WSKdlDS_lDXYW0EPCncb-57" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="não" vertex="1">
+          <mxGeometry relative="1" x="-0.8702" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="Solicita a nova Quantidade Total de Cópias" plantUmlId="action_10" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Solicita a nova Quantidade Total de Cópias" id="WSKdlDS_lDXYW0EPCncb-12">
+          <mxCell parent="WSKdlDS_lDXYW0EPCncb-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="255" x="161.5" y="250" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-63" parent="WSKdlDS_lDXYW0EPCncb-3" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="" vertex="1">
+          <mxGeometry height="36" width="42" x="268" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-65" parent="WSKdlDS_lDXYW0EPCncb-3" style="shape=note;strokeWidth=2;fontSize=14;size=20;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;span style=&quot;font-size: 11px;&quot;&gt;Quantidade válida?&lt;/span&gt;" vertex="1">
+          <mxGeometry height="36" width="127.5" x="333" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-71" edge="1" parent="WSKdlDS_lDXYW0EPCncb-3" source="WSKdlDS_lDXYW0EPCncb-65" style="endArrow=none;dashed=1;html=1;rounded=0;entryX=1;entryY=0;entryDx=0;entryDy=0;exitX=0.031;exitY=0.706;exitDx=0;exitDy=0;exitPerimeter=0;" target="WSKdlDS_lDXYW0EPCncb-63" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="348" y="370" as="sourcePoint" />
+            <mxPoint x="318" y="421" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="Atualiza a Quantidade Total" plantUmlId="action_29" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Atualiza a Quantidade Total" id="WSKdlDS_lDXYW0EPCncb-24">
+          <mxCell parent="WSKdlDS_lDXYW0EPCncb-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="170" x="258" y="454" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-68" edge="1" parent="WSKdlDS_lDXYW0EPCncb-3" source="WSKdlDS_lDXYW0EPCncb-63" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="WSKdlDS_lDXYW0EPCncb-24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-72" connectable="0" parent="WSKdlDS_lDXYW0EPCncb-68" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="sim" vertex="1">
+          <mxGeometry relative="1" x="-0.7882" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-73" edge="1" parent="WSKdlDS_lDXYW0EPCncb-3" source="WSKdlDS_lDXYW0EPCncb-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.652;entryY=0.072;entryDx=0;entryDy=0;entryPerimeter=0;" target="WSKdlDS_lDXYW0EPCncb-26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eiL4vzXgPqCd-WyR9I07-1" edge="1" parent="WSKdlDS_lDXYW0EPCncb-1" source="WSKdlDS_lDXYW0EPCncb-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="WSKdlDS_lDXYW0EPCncb-12">
+          <mxGeometry relative="1" x="-0.0207" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="492" />
+              <mxPoint x="350" y="320" />
+              <mxPoint x="530" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="Exibe erro &quot;Quantidade deve ser maior que zero&quot;" plantUmlId="action_24" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Exibe erro &quot;Quantidade deve ser maior que zero&quot;" id="WSKdlDS_lDXYW0EPCncb-20">
+          <mxCell parent="WSKdlDS_lDXYW0EPCncb-1" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="211" x="370" y="474" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-47" edge="1" parent="WSKdlDS_lDXYW0EPCncb-1" source="WSKdlDS_lDXYW0EPCncb-30" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="WSKdlDS_lDXYW0EPCncb-32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-53" edge="1" parent="WSKdlDS_lDXYW0EPCncb-1" source="WSKdlDS_lDXYW0EPCncb-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="WSKdlDS_lDXYW0EPCncb-52" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="340" y="228" />
+              <mxPoint x="340" y="228" />
+            </Array>
+            <mxPoint x="246" y="238" as="sourcePoint" />
+            <mxPoint x="483" y="598" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-66" edge="1" parent="WSKdlDS_lDXYW0EPCncb-1" source="WSKdlDS_lDXYW0EPCncb-63" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="WSKdlDS_lDXYW0EPCncb-20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-67" connectable="0" parent="WSKdlDS_lDXYW0EPCncb-66" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="não" vertex="1">
+          <mxGeometry relative="1" x="-0.3661" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-74" edge="1" parent="WSKdlDS_lDXYW0EPCncb-1" source="WSKdlDS_lDXYW0EPCncb-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="WSKdlDS_lDXYW0EPCncb-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WSKdlDS_lDXYW0EPCncb-75" edge="1" parent="WSKdlDS_lDXYW0EPCncb-1" source="WSKdlDS_lDXYW0EPCncb-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="WSKdlDS_lDXYW0EPCncb-16">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210" y="348" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

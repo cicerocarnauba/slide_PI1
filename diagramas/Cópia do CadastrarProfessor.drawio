@@ -1,0 +1,224 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="IgzV09FRrHPQ30NSFZlI">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" plantUmlData="{&#xa;  &quot;data&quot;: &quot;@startuml\ntitle Diagrama de Atividades - Cadastrar Professor (RF07)\n\n|Bibliotecária|\nstart\n:Acessa a tela de Gestão de Professores;\n:Seleciona \&quot;Cadastrar Professor\&quot;;\n:Informa Primeiro Nome, Sobrenome e E-mail;\n:Solicita salvar o cadastro;\n\n|Sistema|\n:Valida preenchimento dos campos obrigatórios;\nif (Campos preenchidos?) then (Não)\n  :Exibe mensagem de erro;\n  |Bibliotecária|\n  :Corrige as informações;\n  |Sistema|\nelse (Sim)\nendif\n\n:Valida RN05: O E-mail já está em uso?;\nif (E-mail duplicado?) then (Sim)\n  :Exibe erro \&quot;E-mail já cadastrado no sistema\&quot;;\n  stop\nelse (Não)\n  :Salva o novo professor no banco de dados com status ATIVO;\n  :Exibe mensagem de sucesso;\nendif\n\n|Bibliotecária|\n:Visualiza professor na listagem;\nstop\n@enduml&quot;,&#xa;  &quot;config&quot;: null&#xa;}" id="hz_rG380D55DuUBI9pZk-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry height="896" width="830" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Bibliotecária" plantUmlId="lane_47" plantUmlBaseStyle="swimlane;collapsible=0;startSize=30;fillColor=none;swimlaneFillColor=none;strokeColor=#181818;strokeWidth=1.5;fontColor=#000000;fontSize=18;fontStyle=0;html=1;" plantUmlBaseValue="Bibliotecária" id="hz_rG380D55DuUBI9pZk-2">
+          <mxCell parent="hz_rG380D55DuUBI9pZk-1" style="swimlane;collapsible=0;startSize=30;fillColor=none;swimlaneFillColor=none;strokeColor=#181818;strokeWidth=1.5;fontColor=#000000;fontSize=18;fontStyle=0;html=1;" vertex="1">
+            <mxGeometry height="856" width="297.5" x="30" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Sistema" plantUmlId="lane_48" plantUmlBaseStyle="swimlane;collapsible=0;startSize=30;fillColor=none;swimlaneFillColor=none;strokeColor=#181818;strokeWidth=1.5;fontColor=#000000;fontSize=18;fontStyle=0;html=1;" plantUmlBaseValue="Sistema" id="hz_rG380D55DuUBI9pZk-3">
+          <mxCell parent="hz_rG380D55DuUBI9pZk-1" style="swimlane;collapsible=0;startSize=30;swimlaneFillColor=none;strokeWidth=1.5;fontSize=18;fontStyle=0;html=1;" vertex="1">
+            <mxGeometry height="856" width="492.5" x="327.5" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="hz_rG380D55DuUBI9pZk-44" edge="1" parent="hz_rG380D55DuUBI9pZk-3" source="hz_rG380D55DuUBI9pZk-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="hz_rG380D55DuUBI9pZk-43">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Valida RN05: O E-mail já está em uso?" plantUmlId="action_27" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Valida RN05: O E-mail já está em uso?" id="hz_rG380D55DuUBI9pZk-24">
+          <mxCell parent="hz_rG380D55DuUBI9pZk-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="231" x="52.5" y="500" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="hz_rG380D55DuUBI9pZk-43" parent="hz_rG380D55DuUBI9pZk-3" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="" vertex="1">
+          <mxGeometry height="36" width="42" x="147" y="596" as="geometry" />
+        </mxCell>
+        <mxCell id="hz_rG380D55DuUBI9pZk-42" parent="hz_rG380D55DuUBI9pZk-3" style="shape=note;strokeWidth=2;fontSize=14;size=20;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;span style=&quot;font-size: 11px;&quot;&gt;E-mail duplicado?&lt;/span&gt;" vertex="1">
+          <mxGeometry height="36" width="114.5" x="232.5" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="hz_rG380D55DuUBI9pZk-48" edge="1" parent="hz_rG380D55DuUBI9pZk-3" source="hz_rG380D55DuUBI9pZk-43" style="endArrow=none;dashed=1;html=1;rounded=0;entryX=0.04;entryY=0.778;entryDx=0;entryDy=0;entryPerimeter=0;" target="hz_rG380D55DuUBI9pZk-42" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="202.5" y="570" as="sourcePoint" />
+            <mxPoint x="288.5" y="582" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="Exibe mensagem de sucesso" plantUmlId="action_39" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Exibe mensagem de sucesso" id="hz_rG380D55DuUBI9pZk-33">
+          <mxCell parent="hz_rG380D55DuUBI9pZk-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="181" x="255.5" y="730" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="hz_rG380D55DuUBI9pZk-53" edge="1" parent="hz_rG380D55DuUBI9pZk-3" source="hz_rG380D55DuUBI9pZk-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="hz_rG380D55DuUBI9pZk-40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Valida preenchimento dos campos obrigatórios" plantUmlId="action_12" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Valida preenchimento dos campos obrigatórios" id="hz_rG380D55DuUBI9pZk-14">
+          <mxCell parent="hz_rG380D55DuUBI9pZk-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="278" x="42.5" y="294" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Exibe mensagem de erro" plantUmlId="action_18" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Exibe mensagem de erro" id="hz_rG380D55DuUBI9pZk-18">
+          <mxCell parent="hz_rG380D55DuUBI9pZk-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="155" x="104" y="440" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="hz_rG380D55DuUBI9pZk-54" edge="1" parent="hz_rG380D55DuUBI9pZk-3" source="hz_rG380D55DuUBI9pZk-40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="hz_rG380D55DuUBI9pZk-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hz_rG380D55DuUBI9pZk-58" connectable="0" parent="hz_rG380D55DuUBI9pZk-54" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="não" vertex="1">
+          <mxGeometry relative="1" x="-0.1769" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hz_rG380D55DuUBI9pZk-60" edge="1" parent="hz_rG380D55DuUBI9pZk-3" source="hz_rG380D55DuUBI9pZk-40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" target="hz_rG380D55DuUBI9pZk-24">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="303.5" y="370" />
+              <mxPoint x="303.5" y="527" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hz_rG380D55DuUBI9pZk-61" connectable="0" parent="hz_rG380D55DuUBI9pZk-60" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="sim" vertex="1">
+          <mxGeometry relative="1" x="-0.5885" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hz_rG380D55DuUBI9pZk-40" parent="hz_rG380D55DuUBI9pZk-3" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="" vertex="1">
+          <mxGeometry height="36" width="42" x="160.5" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="hz_rG380D55DuUBI9pZk-39" parent="hz_rG380D55DuUBI9pZk-3" style="shape=note;strokeWidth=2;fontSize=14;size=20;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;span style=&quot;font-size: 11px;&quot;&gt;Campos preenchidos?&lt;/span&gt;" vertex="1">
+          <mxGeometry height="36" width="127.5" x="12.5" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="hz_rG380D55DuUBI9pZk-57" edge="1" parent="hz_rG380D55DuUBI9pZk-3" source="hz_rG380D55DuUBI9pZk-40" style="endArrow=none;dashed=1;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="hz_rG380D55DuUBI9pZk-39" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="202.5" y="405" as="sourcePoint" />
+            <mxPoint x="257.5" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="" plantUmlId="start_0" plantUmlBaseStyle="ellipse;fillColor=#222222;strokeColor=#222222;" plantUmlBaseValue="" id="hz_rG380D55DuUBI9pZk-4">
+          <mxCell parent="hz_rG380D55DuUBI9pZk-1" style="ellipse;fillColor=#222222;strokeColor=#222222;" vertex="1">
+            <mxGeometry height="20" width="20" x="187" y="60" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_1" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;" plantUmlBaseValue="" id="hz_rG380D55DuUBI9pZk-5">
+          <mxCell edge="1" parent="hz_rG380D55DuUBI9pZk-1" source="hz_rG380D55DuUBI9pZk-4" style="endArrow=classic;endSize=8;strokeColor=#181818;rounded=0;" target="hz_rG380D55DuUBI9pZk-6">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="197" y="80" as="sourcePoint" />
+              <mxPoint x="197" y="100" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Acessa a tela de Gestão de Professores" plantUmlId="action_2" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Acessa a tela de Gestão de Professores" id="hz_rG380D55DuUBI9pZk-6">
+          <mxCell parent="hz_rG380D55DuUBI9pZk-1" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="237" x="78.5" y="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_3" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;" plantUmlBaseValue="" id="hz_rG380D55DuUBI9pZk-7">
+          <mxCell edge="1" parent="hz_rG380D55DuUBI9pZk-1" source="hz_rG380D55DuUBI9pZk-6" style="endArrow=classic;endSize=8;strokeColor=#181818;rounded=0;" target="hz_rG380D55DuUBI9pZk-8">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="197" y="136" as="sourcePoint" />
+              <mxPoint x="197" y="156" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Seleciona &quot;Cadastrar Professor&quot;" plantUmlId="action_4" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Seleciona &quot;Cadastrar Professor&quot;" id="hz_rG380D55DuUBI9pZk-8">
+          <mxCell parent="hz_rG380D55DuUBI9pZk-1" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="190" x="102" y="156" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_5" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;" plantUmlBaseValue="" id="hz_rG380D55DuUBI9pZk-9">
+          <mxCell edge="1" parent="hz_rG380D55DuUBI9pZk-1" source="hz_rG380D55DuUBI9pZk-8" style="endArrow=classic;endSize=8;strokeColor=#181818;rounded=0;" target="hz_rG380D55DuUBI9pZk-10">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="197" y="192" as="sourcePoint" />
+              <mxPoint x="197" y="212" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Informa Primeiro Nome, Sobrenome e E-mail" plantUmlId="action_6" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Informa Primeiro Nome, Sobrenome e E-mail" id="hz_rG380D55DuUBI9pZk-10">
+          <mxCell parent="hz_rG380D55DuUBI9pZk-1" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="261" x="66.5" y="212" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_7" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;" plantUmlBaseValue="" id="hz_rG380D55DuUBI9pZk-11">
+          <mxCell edge="1" parent="hz_rG380D55DuUBI9pZk-1" source="hz_rG380D55DuUBI9pZk-10" style="endArrow=classic;endSize=8;strokeColor=#181818;rounded=0;" target="hz_rG380D55DuUBI9pZk-12">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="197" y="248" as="sourcePoint" />
+              <mxPoint x="197" y="268" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="hz_rG380D55DuUBI9pZk-51" edge="1" parent="hz_rG380D55DuUBI9pZk-1" source="hz_rG380D55DuUBI9pZk-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="hz_rG380D55DuUBI9pZk-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Solicita salvar o cadastro" plantUmlId="action_8" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Solicita salvar o cadastro" id="hz_rG380D55DuUBI9pZk-12">
+          <mxCell parent="hz_rG380D55DuUBI9pZk-1" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="160" x="117" y="268" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="HP6JjwhEnP5IdRBnuYDd-1" edge="1" parent="hz_rG380D55DuUBI9pZk-1" source="hz_rG380D55DuUBI9pZk-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;" target="hz_rG380D55DuUBI9pZk-10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="110" y="706" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="Exibe erro &quot;E-mail já cadastrado no sistema&quot;" plantUmlId="action_33" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Exibe erro &quot;E-mail já cadastrado no sistema&quot;" id="hz_rG380D55DuUBI9pZk-28">
+          <mxCell parent="hz_rG380D55DuUBI9pZk-1" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="181" x="334.5" y="688" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="hz_rG380D55DuUBI9pZk-49" edge="1" parent="hz_rG380D55DuUBI9pZk-1" source="hz_rG380D55DuUBI9pZk-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="hz_rG380D55DuUBI9pZk-33">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Salva o novo professor no banco de dados com status ATIVO" plantUmlId="action_38" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Salva o novo professor no banco de dados com status ATIVO" id="hz_rG380D55DuUBI9pZk-32">
+          <mxCell parent="hz_rG380D55DuUBI9pZk-1" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="253" x="547" y="688" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Visualiza professor na listagem" plantUmlId="action_44" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Visualiza professor na listagem" id="hz_rG380D55DuUBI9pZk-36">
+          <mxCell parent="hz_rG380D55DuUBI9pZk-1" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="194" x="100" y="800" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_45" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;" plantUmlBaseValue="" id="hz_rG380D55DuUBI9pZk-37">
+          <mxCell edge="1" parent="hz_rG380D55DuUBI9pZk-1" source="hz_rG380D55DuUBI9pZk-36" style="endArrow=classic;endSize=8;strokeColor=#181818;rounded=0;" target="hz_rG380D55DuUBI9pZk-38">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="197" y="836" as="sourcePoint" />
+              <mxPoint x="197" y="856" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="stop_46" plantUmlBaseStyle="ellipse;shape=endState;fillColor=#222222;strokeColor=#222222;" plantUmlBaseValue="" id="hz_rG380D55DuUBI9pZk-38">
+          <mxCell parent="hz_rG380D55DuUBI9pZk-1" style="ellipse;shape=endState;fillColor=#222222;strokeColor=#222222;" vertex="1">
+            <mxGeometry height="24" width="24" x="185" y="856" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="hz_rG380D55DuUBI9pZk-45" edge="1" parent="hz_rG380D55DuUBI9pZk-1" source="hz_rG380D55DuUBI9pZk-43" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.475;entryY=0.028;entryDx=0;entryDy=0;entryPerimeter=0;" target="hz_rG380D55DuUBI9pZk-32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hz_rG380D55DuUBI9pZk-62" connectable="0" parent="hz_rG380D55DuUBI9pZk-45" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="não" vertex="1">
+          <mxGeometry relative="1" x="-0.4103" y="-3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hz_rG380D55DuUBI9pZk-47" edge="1" parent="hz_rG380D55DuUBI9pZk-1" source="hz_rG380D55DuUBI9pZk-43" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.417;entryY=0.056;entryDx=0;entryDy=0;entryPerimeter=0;" target="hz_rG380D55DuUBI9pZk-28">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="410" y="644" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hz_rG380D55DuUBI9pZk-63" connectable="0" parent="hz_rG380D55DuUBI9pZk-47" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="sim" vertex="1">
+          <mxGeometry relative="1" x="-0.4155" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hz_rG380D55DuUBI9pZk-50" edge="1" parent="hz_rG380D55DuUBI9pZk-1" source="hz_rG380D55DuUBI9pZk-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="hz_rG380D55DuUBI9pZk-36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hz_rG380D55DuUBI9pZk-59" edge="1" parent="hz_rG380D55DuUBI9pZk-1" source="hz_rG380D55DuUBI9pZk-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="hz_rG380D55DuUBI9pZk-10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="90" y="488" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

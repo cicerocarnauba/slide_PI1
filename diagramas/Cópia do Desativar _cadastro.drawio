@@ -1,0 +1,240 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="prtHgNgQTEPvFCAcTncT" name="Página-1">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" plantUmlData="{&#xa;  &quot;data&quot;: &quot;@startuml\ntitle Diagrama de Atividades - Excluir Cadastro (RN04)\n\n|Bibliotecária|\nstart\n:Seleciona um Livro ou Professor;\n:Aciona a opção \&quot;Excluir\&quot;;\n\n|Sistema|\n:Verifica pendências ativas;\nif (Possui Empréstimos com status PENDENTE?) then (Sim)\n  :Exibe bloqueio \&quot;Operação não permitida por haver pendências\&quot;;\n  stop\nelse (Não)\nendif\n\n:Verifica associação com histórico (RN04);\nif (Possui registros no Histórico de Empréstimos?) then (Sim)\n  :Realiza Desativação Lógica;\n  :Altera status do cadastro para \&quot;INATIVO\&quot;;\n  :Exibe mensagem \&quot;Cadastro inativado para preservar o histórico\&quot;;\nelse (Não)\n  :Realiza Exclusão Física;\n  :Remove registro permanentemente do Banco de Dados;\n  :Exibe mensagem \&quot;Cadastro excluído com sucesso\&quot;;\nendif\n\n|Bibliotecária|\n:Visualiza atualização na listagem;\nstop\n@enduml&quot;,&#xa;  &quot;config&quot;: null&#xa;}" id="j1TCGcdTpEwYpsXnXHnW-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry height="870" width="840" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Bibliotecária" plantUmlId="lane_47" plantUmlBaseStyle="swimlane;collapsible=0;startSize=30;fillColor=none;swimlaneFillColor=none;strokeColor=#181818;strokeWidth=1.5;fontColor=#000000;fontSize=18;fontStyle=0;html=1;" plantUmlBaseValue="Bibliotecária" id="j1TCGcdTpEwYpsXnXHnW-2">
+          <mxCell parent="j1TCGcdTpEwYpsXnXHnW-1" style="swimlane;collapsible=0;startSize=30;swimlaneFillColor=none;strokeWidth=1.5;fontSize=18;fontStyle=0;html=1;" vertex="1">
+            <mxGeometry height="830" width="420" x="-640" y="150" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-77" edge="1" parent="j1TCGcdTpEwYpsXnXHnW-2" source="j1TCGcdTpEwYpsXnXHnW-37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="j1TCGcdTpEwYpsXnXHnW-75">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Visualiza atualização na listagem" plantUmlId="action_44" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Visualiza atualização na listagem" id="j1TCGcdTpEwYpsXnXHnW-37">
+          <mxCell parent="j1TCGcdTpEwYpsXnXHnW-2" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="207" x="44.5" y="710" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="stop_44" plantUmlBaseStyle="ellipse;shape=endState;fillColor=#222222;strokeColor=#222222;" plantUmlBaseValue="" id="j1TCGcdTpEwYpsXnXHnW-75">
+          <mxCell parent="j1TCGcdTpEwYpsXnXHnW-2" style="ellipse;shape=endState;fillColor=#222222;strokeColor=#222222;" vertex="1">
+            <mxGeometry height="24" width="24" x="136" y="780" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="a3Cif3LGp74TUBTt69u5-16" edge="1" parent="j1TCGcdTpEwYpsXnXHnW-2" source="j1TCGcdTpEwYpsXnXHnW-87" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;" target="j1TCGcdTpEwYpsXnXHnW-6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="" plantUmlId="start_0" plantUmlBaseStyle="ellipse;fillColor=#222222;strokeColor=#222222;" plantUmlBaseValue="" id="j1TCGcdTpEwYpsXnXHnW-87">
+          <mxCell parent="j1TCGcdTpEwYpsXnXHnW-2" style="ellipse;fillColor=#222222;strokeColor=#222222;" vertex="1">
+            <mxGeometry height="20" width="20" x="140" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="confirma ação" plantUmlId="action_8" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;" plantUmlBaseValue="Solicita confirmação" id="a3Cif3LGp74TUBTt69u5-4">
+          <mxCell parent="j1TCGcdTpEwYpsXnXHnW-2" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;" vertex="1">
+            <mxGeometry height="34" width="138" x="248.5" y="172" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Seleciona um Livro ou Professor" plantUmlId="action_2" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Seleciona um Livro ou Professor" id="j1TCGcdTpEwYpsXnXHnW-6">
+          <mxCell parent="j1TCGcdTpEwYpsXnXHnW-2" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="197" x="51.5" y="80" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Solicita a excluir ou desativar" plantUmlId="action_4" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Aciona a opção &quot;Excluir&quot;" id="j1TCGcdTpEwYpsXnXHnW-8">
+          <mxCell parent="j1TCGcdTpEwYpsXnXHnW-2" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="153" x="73.5" y="144" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_3" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;" plantUmlBaseValue="" id="j1TCGcdTpEwYpsXnXHnW-7">
+          <mxCell edge="1" parent="j1TCGcdTpEwYpsXnXHnW-2" source="j1TCGcdTpEwYpsXnXHnW-6" style="endArrow=classic;endSize=8;rounded=0;" target="j1TCGcdTpEwYpsXnXHnW-8">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="310" y="106" as="sourcePoint" />
+              <mxPoint x="310" y="126" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="O botão &quot;Excluir&quot; nos&#xa;cadastros sem histórico de empréstimos.&#xa;Com histórico, aparece &quot;Desativar&quot;." plantUmlId="note_5" plantUmlBaseStyle="shape=note;size=10;fillColor=#FEFFDD;strokeColor=#181818;strokeWidth=0.5;fontSize=13;fontColor=#000000;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=4;" plantUmlBaseValue="O botão &quot;Excluir&quot; aparece nos&#xa;cadastros sem histórico de empréstimos.&#xa;Com histórico, aparece &quot;Desativar&quot;." id="a3Cif3LGp74TUBTt69u5-17">
+          <mxCell parent="j1TCGcdTpEwYpsXnXHnW-2" style="shape=note;size=10;fillColor=#FEFFDD;strokeColor=#181818;strokeWidth=0.5;fontSize=13;fontColor=#000000;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=4;" vertex="1">
+            <mxGeometry height="92" width="138" x="260" y="60" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="a3Cif3LGp74TUBTt69u5-18" edge="1" parent="j1TCGcdTpEwYpsXnXHnW-2" source="j1TCGcdTpEwYpsXnXHnW-8" style="endArrow=none;dashed=1;html=1;rounded=0;" target="a3Cif3LGp74TUBTt69u5-17" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="150" />
+            </Array>
+            <mxPoint x="230" y="243" as="sourcePoint" />
+            <mxPoint x="272" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="Sistema" plantUmlId="lane_48" plantUmlBaseStyle="swimlane;collapsible=0;startSize=30;fillColor=none;swimlaneFillColor=none;strokeColor=#181818;strokeWidth=1.5;fontColor=#000000;fontSize=18;fontStyle=0;html=1;" plantUmlBaseValue="Sistema" id="j1TCGcdTpEwYpsXnXHnW-3">
+          <mxCell parent="j1TCGcdTpEwYpsXnXHnW-1" style="swimlane;collapsible=0;startSize=30;swimlaneFillColor=none;strokeWidth=1.5;fontSize=18;fontStyle=0;html=1;" vertex="1">
+            <mxGeometry height="830" width="540" x="-220" y="150" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-53" edge="1" parent="j1TCGcdTpEwYpsXnXHnW-3" source="j1TCGcdTpEwYpsXnXHnW-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="j1TCGcdTpEwYpsXnXHnW-23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Realiza Desativação " plantUmlId="action_24" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Realiza Desativação Lógica" id="j1TCGcdTpEwYpsXnXHnW-22">
+          <mxCell parent="j1TCGcdTpEwYpsXnXHnW-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="172" x="26" y="500" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-52" edge="1" parent="j1TCGcdTpEwYpsXnXHnW-3" source="j1TCGcdTpEwYpsXnXHnW-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="j1TCGcdTpEwYpsXnXHnW-25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Altera status do cadastro para &quot;INATIVO&quot;" plantUmlId="action_25" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Altera status do cadastro para &quot;INATIVO&quot;" id="j1TCGcdTpEwYpsXnXHnW-23">
+          <mxCell parent="j1TCGcdTpEwYpsXnXHnW-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="185.5" x="19.25" y="580" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-66" edge="1" parent="j1TCGcdTpEwYpsXnXHnW-3" source="j1TCGcdTpEwYpsXnXHnW-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="j1TCGcdTpEwYpsXnXHnW-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-73" connectable="0" parent="j1TCGcdTpEwYpsXnXHnW-66" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="sim" vertex="1">
+          <mxGeometry relative="1" x="-0.5417" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-72" edge="1" parent="j1TCGcdTpEwYpsXnXHnW-3" source="j1TCGcdTpEwYpsXnXHnW-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="j1TCGcdTpEwYpsXnXHnW-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-74" connectable="0" parent="j1TCGcdTpEwYpsXnXHnW-72" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="não" vertex="1">
+          <mxGeometry relative="1" x="-0.4731" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-42" parent="j1TCGcdTpEwYpsXnXHnW-3" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="" vertex="1">
+          <mxGeometry height="36" width="42" x="250" y="240" as="geometry" />
+        </mxCell>
+        <UserObject label="Exibe aviso de bloqueio de operação por haver emprestimos pendentes asociado a entidade" plantUmlId="action_14" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Exibe bloqueio &quot;Operação não permitida por haver pendências&quot;" id="j1TCGcdTpEwYpsXnXHnW-14">
+          <mxCell parent="j1TCGcdTpEwYpsXnXHnW-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="50" width="212" x="3.5" y="290" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-40" parent="j1TCGcdTpEwYpsXnXHnW-3" style="shape=note;strokeWidth=2;fontSize=14;size=20;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;span style=&quot;font-size: 11px;&quot;&gt;Possui Empréstimos com status PENDENTE?&lt;/span&gt;" vertex="1">
+          <mxGeometry height="42" width="145" x="324" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-63" edge="1" parent="j1TCGcdTpEwYpsXnXHnW-3" source="j1TCGcdTpEwYpsXnXHnW-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="j1TCGcdTpEwYpsXnXHnW-42">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Verifica pendências ativas" plantUmlId="action_8" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Verifica pendências ativas" id="j1TCGcdTpEwYpsXnXHnW-10">
+          <mxCell parent="j1TCGcdTpEwYpsXnXHnW-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="166" x="188" y="170" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Exibe mensagem &quot;Cadastro inativado para preservar o histórico&quot;" plantUmlId="action_27" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Exibe mensagem &quot;Cadastro inativado para preservar o histórico&quot;" id="j1TCGcdTpEwYpsXnXHnW-25">
+          <mxCell parent="j1TCGcdTpEwYpsXnXHnW-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="207" x="8.5" y="650" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Exibe mensagem  de ação concluida com sucesso" plantUmlId="action_34" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Exibe mensagem &quot;Cadastro excluído com sucesso&quot;" id="j1TCGcdTpEwYpsXnXHnW-31">
+          <mxCell parent="j1TCGcdTpEwYpsXnXHnW-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="197" x="327" y="650" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-50" edge="1" parent="j1TCGcdTpEwYpsXnXHnW-3" source="j1TCGcdTpEwYpsXnXHnW-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="j1TCGcdTpEwYpsXnXHnW-31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Remove registro permanentemente do Banco de Dados" plantUmlId="action_32" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Remove registro permanentemente do Banco de Dados" id="j1TCGcdTpEwYpsXnXHnW-29">
+          <mxCell parent="j1TCGcdTpEwYpsXnXHnW-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="212" x="319.5" y="570" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-51" edge="1" parent="j1TCGcdTpEwYpsXnXHnW-3" source="j1TCGcdTpEwYpsXnXHnW-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="j1TCGcdTpEwYpsXnXHnW-29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Realiza Exclusão " plantUmlId="action_31" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Realiza Exclusão Física" id="j1TCGcdTpEwYpsXnXHnW-28">
+          <mxCell parent="j1TCGcdTpEwYpsXnXHnW-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="155" x="348" y="500" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-55" edge="1" parent="j1TCGcdTpEwYpsXnXHnW-3" source="j1TCGcdTpEwYpsXnXHnW-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="j1TCGcdTpEwYpsXnXHnW-54">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Verifica associação com histórico (RN04)" plantUmlId="action_18" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Verifica associação com histórico (RN04)" id="j1TCGcdTpEwYpsXnXHnW-18">
+          <mxCell parent="j1TCGcdTpEwYpsXnXHnW-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="244" x="149" y="380" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-56" edge="1" parent="j1TCGcdTpEwYpsXnXHnW-3" source="j1TCGcdTpEwYpsXnXHnW-54" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="j1TCGcdTpEwYpsXnXHnW-28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-58" connectable="0" parent="j1TCGcdTpEwYpsXnXHnW-56" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="não" vertex="1">
+          <mxGeometry relative="1" x="-0.2578" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-57" edge="1" parent="j1TCGcdTpEwYpsXnXHnW-3" source="j1TCGcdTpEwYpsXnXHnW-54" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="j1TCGcdTpEwYpsXnXHnW-22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-59" connectable="0" parent="j1TCGcdTpEwYpsXnXHnW-57" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="sim" vertex="1">
+          <mxGeometry relative="1" x="-0.3504" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-54" parent="j1TCGcdTpEwYpsXnXHnW-3" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="" vertex="1">
+          <mxGeometry height="36" width="42" x="250" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-60" parent="j1TCGcdTpEwYpsXnXHnW-3" style="shape=note;strokeWidth=2;fontSize=14;size=20;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;span style=&quot;font-size: 11px;&quot;&gt;Possui registros no Histórico de Empréstimos?&lt;/span&gt;" vertex="1">
+          <mxGeometry height="42" width="145" x="348" y="416" as="geometry" />
+        </mxCell>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-61" edge="1" parent="j1TCGcdTpEwYpsXnXHnW-3" source="j1TCGcdTpEwYpsXnXHnW-54" style="endArrow=none;dashed=1;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0;exitDx=0;exitDy=0;" target="j1TCGcdTpEwYpsXnXHnW-60" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="306" y="471" as="sourcePoint" />
+            <mxPoint x="357" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-64" edge="1" parent="j1TCGcdTpEwYpsXnXHnW-3" source="j1TCGcdTpEwYpsXnXHnW-42" style="endArrow=none;dashed=1;html=1;rounded=0;exitX=1;exitY=0;exitDx=0;exitDy=0;" target="j1TCGcdTpEwYpsXnXHnW-40" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="366" y="311" as="sourcePoint" />
+            <mxPoint x="417" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="Solicita confirmação da ação" plantUmlId="action_8" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;" plantUmlBaseValue="Solicita confirmação" id="a3Cif3LGp74TUBTt69u5-2">
+          <mxCell parent="j1TCGcdTpEwYpsXnXHnW-3" style="rounded=1;absoluteArcSize=1;arcSize=25;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;" vertex="1">
+            <mxGeometry height="34" width="138" x="204.75" y="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-84" edge="1" parent="j1TCGcdTpEwYpsXnXHnW-1" source="j1TCGcdTpEwYpsXnXHnW-25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="j1TCGcdTpEwYpsXnXHnW-37">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-86" edge="1" parent="j1TCGcdTpEwYpsXnXHnW-1" source="j1TCGcdTpEwYpsXnXHnW-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="j1TCGcdTpEwYpsXnXHnW-37">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="205.52999999999997" y="877.94" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="j1TCGcdTpEwYpsXnXHnW-48" edge="1" parent="j1TCGcdTpEwYpsXnXHnW-1" source="j1TCGcdTpEwYpsXnXHnW-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="a3Cif3LGp74TUBTt69u5-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3Cif3LGp74TUBTt69u5-6" edge="1" parent="j1TCGcdTpEwYpsXnXHnW-1" source="j1TCGcdTpEwYpsXnXHnW-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.75;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="j1TCGcdTpEwYpsXnXHnW-6">
+          <mxGeometry relative="1" x="-0.1828" as="geometry">
+            <Array as="points">
+              <mxPoint x="-588.5" y="465" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a3Cif3LGp74TUBTt69u5-7" edge="1" parent="j1TCGcdTpEwYpsXnXHnW-1" source="a3Cif3LGp74TUBTt69u5-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;" target="j1TCGcdTpEwYpsXnXHnW-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3Cif3LGp74TUBTt69u5-8" edge="1" parent="j1TCGcdTpEwYpsXnXHnW-1" source="a3Cif3LGp74TUBTt69u5-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="a3Cif3LGp74TUBTt69u5-4">
+          <mxGeometry relative="1" x="0.0369" as="geometry">
+            <Array as="points">
+              <mxPoint x="53.8" y="300" />
+              <mxPoint x="-128.6" y="300" />
+              <mxPoint x="-128.6" y="384" />
+              <mxPoint x="-322.5" y="384" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
