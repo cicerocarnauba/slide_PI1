@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sprint 3 Review · LivroCMEI · Projeto Integrado I</title>
-<meta name="description" content="Sprint 3 Review do LivroCMEI – Sistema de Gerenciamento de Acervo e Circulação. UFC Campus Quixadá, Projeto Integrado I.">
+<title>Sprint 4 Review · LivroCMEI · Projeto Integrado I</title>
+<meta name="description" content="Sprint 4 Review do LivroCMEI – Sistema de Gerenciamento de Acervo e Circulação. UFC Campus Quixadá, Projeto Integrado I.">
 <style>
 :root{
   --dk:#052E16; --g1:#166534; --g2:#16A34A; --g3:#22C55E; --lt:#F0FDF4; --tx:#0F172A;
@@ -231,26 +231,26 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:24px;
-  margin-top:10px;
+  margin-top:26px;
 }
 .shots-2 .shot-card{
   padding:14px 16px 16px;
   gap:10px;
 }
 .shots-2 .shot-title{
-  font-size:18px;
+  font-size:17px;
 }
 .shots-2 .shot-tag{
-  font-size:13px;
+  font-size:12.5px;
   padding:3px 10px;
 }
 .shots-2 .shot-action{
-  font-size:13px;
-  padding:3px 12px;
+  font-size:12.5px;
+  padding:3px 11px;
 }
 .shots-2 .shot-card .frame{
-  height:300px;
-  background:#0F172A;
+  height:280px;
+  background:#F8FAFC;
   border-radius:10px;
   display:flex;
   align-items:center;
@@ -258,7 +258,7 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
 }
 .shots-2 .shot-card .frame img{
   object-fit:contain;
-  background:#0d1117;
+  background:transparent;
 }
 .shot-card{
   background:#ffffff;
@@ -416,6 +416,9 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
 .shot-single.card-wa .shot-card{width:654px}
 .shot-single.card-wa .frame{width:626px;height:459px;background:#0b141a;border-color:#1e293b}
 .shot-single.card-wa .frame img{width:100%;height:100%;object-fit:fill}
+.shot-single.card-meet .shot-card{width:640px}
+.shot-single.card-meet .frame{width:612px;height:459px;background:#0F172A;border-color:#1e293b}
+.shot-single.card-meet .frame img{width:100%;height:100%;object-fit:contain}
 
 /* sprint 4 planning cards */
 .sprint4-cards{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:14px}
@@ -428,6 +431,7 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
 .sprint4-card p{font-size:15.5px;color:#64748B;line-height:1.5}
 .sprint4-card .meta{margin-top:auto;padding-top:16px;border-top:1.5px solid #F1F5F9;display:flex;justify-content:space-between;align-items:center;font-size:14px}
 .sprint4-card .meta .who{color:#334155;font-weight:700}
+.sprint4-card .meta .badge-plan.done4{color:#15803D;background:#DCFCE7;border-color:#86EFAC}
 .sprint4-card .meta .badge-plan{color:#92400E;background:#FEF3C7;border:1px solid #FDE68A;padding:4px 14px;border-radius:999px;font-weight:700;font-size:13px}
 
 /* hud */
@@ -497,8 +501,8 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
   <!-- Left Content -->
   <div class="cover-content">
     <div class="accent-bar"></div>
-    <div class="badge-sprint">Sprint 3 · 08/10 — 28/10</div>
-    <h1>Sprint 3 <span class="highlight">Review</span></h1>
+    <div class="badge-sprint">Sprint 4 · 29/10 — 11/11</div>
+    <h1>Sprint 4 <span class="highlight">Review</span></h1>
     <p class="lead">LivroCMEI — Sistema de Gerenciamento de Acervo e Circulação</p>
     <div class="divider"></div>
     <div class="credits">
@@ -518,146 +522,8 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
 <!-- 2. O QUE FOI FEITO -->
 <section class="slide">
   <h2 class="title">O que foi <em>feito</em></h2>
-  <p class="lead">Sprint 3 (08/10 — 28/10) · <b>3 histórias de usuário</b> entregues no módulo de Circulação (26 pontos)</p>
+  <p class="lead">Sprint 4 (29/10 — 11/11) · <b>2 histórias de usuário</b> entregues na divisão da HU22 (13 pontos)</p>
 
-  <div class="sprint-hu-grid">
-    <div class="sprint-hu-card step">
-      <div class="hu-top">
-        <span class="shot-tag">HU19</span>
-        <span class="pts-badge">13 pts</span>
-      </div>
-      <h3>Realizar Empréstimo</h3>
-      <p>Formulário de empréstimo com vínculo de professor e turma, seleção dinâmica de múltiplos livros, controle de quantidade e validação de saldo no acervo.</p>
-      <div class="meta">
-        <span class="who">Maria Camila (MS) · José Luís (JR)</span>
-        <span class="done">✓ Concluído</span>
-      </div>
-    </div>
-
-    <div class="sprint-hu-card step">
-      <div class="hu-top">
-        <span class="shot-tag">HU21</span>
-        <span class="pts-badge">5 pts</span>
-      </div>
-      <h3>Consultar Empréstimos</h3>
-      <p>Visualização segmentada em duas abas (Empréstimos Pendentes e Histórico de Concluídos/Cancelados), ordenação, paginação e status dinâmico.</p>
-      <div class="meta">
-        <span class="who">Wenderson (WO) · Daniel (DS)</span>
-        <span class="done">✓ Concluído</span>
-      </div>
-    </div>
-
-    <div class="sprint-hu-card step">
-      <div class="hu-top">
-        <span class="shot-tag">HU20</span>
-        <span class="pts-badge">8 pts</span>
-      </div>
-      <h3>Cancelar Empréstimo</h3>
-      <p>Fluxo de cancelamento seguro com modal de confirmação explícito, auditoria e recomposição automática dos exemplares ao saldo do acervo.</p>
-      <div class="meta">
-        <span class="who">Wenderson (WO) · Daniel (DS)</span>
-        <span class="done">✓ Concluído</span>
-      </div>
-    </div>
-  </div>
-  <p class="notes">3 histórias de usuário entregues totalizando 26 pontos de esforço na Sprint 3.</p>
-</section>
-
-<!-- 3. HU19 - REALIZAR EMPRÉSTIMO -->
-<section class="slide">
-  <h2 class="title">Empréstimo — <em>Realizar Empréstimo</em></h2>
-  <p class="lead">HU19 · Formulário dinâmico com vínculo de professor, turma e múltiplos livros</p>
-  
-  <div class="shot-single step">
-    <div class="shot-card">
-      <div class="shot-header">
-        <div class="shot-title-group">
-          <span class="shot-tag">HU19</span>
-          <h3 class="shot-title">Tela de Realização de Empréstimo</h3>
-        </div>
-        <span class="shot-action action-green">13 pts · Maria Camila (MS), José Luís (JR) · ✓ Concluído</span>
-      </div>
-      <div class="frame">
-        <img src="assets/emprestimo-realizar.png" alt="Tela de cadastro e concessão de empréstimo">
-        <span class="frame-hint">Ampliar ↗</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 4. HU21 - CONSULTAR EMPRÉSTIMOS -->
-<section class="slide">
-  <h2 class="title">Empréstimo — <em>Consultar Empréstimos</em></h2>
-  <p class="lead">HU21 · Visão clara com separação por abas, filtros e acompanhamento de status</p>
-  
-  <div class="shot-single step">
-    <div class="shot-card">
-      <div class="shot-header">
-        <div class="shot-title-group">
-          <span class="shot-tag">HU21</span>
-          <h3 class="shot-title">Tela de Consulta e Gerenciamento</h3>
-        </div>
-        <span class="shot-action action-green">5 pts · Wenderson (WO), Daniel (DS) · ✓ Concluído</span>
-      </div>
-      <div class="frame">
-        <img src="assets/emprestimo-consultar-pendentes.png" alt="Tela de consulta e listagem de empréstimos">
-        <span class="frame-hint">Ampliar ↗</span>
-      </div>
-    </div>
-  </div>
-  <p class="notes">Aba pendentes com atalhos de detalhes e cancelamento; filtros, paginação e status.</p>
-</section>
-
-<!-- 5. HU20 - CANCELAR EMPRÉSTIMO -->
-<section class="slide">
-  <h2 class="title">Empréstimo — <em>Cancelar Empréstimo</em></h2>
-  <p class="lead">HU20 · Fluxo de cancelamento seguro com confirmação e recomposição de estoque</p>
-  
-  <div class="shot-single step">
-    <div class="shot-card">
-      <div class="shot-header">
-        <div class="shot-title-group">
-          <span class="shot-tag">HU20</span>
-          <h3 class="shot-title">Modal de Confirmação de Cancelamento</h3>
-        </div>
-        <span class="shot-action action-green">8 pts · Wenderson (WO), Daniel (DS) · ✓ Concluído</span>
-      </div>
-      <div class="frame">
-        <img src="assets/emprestimo-cancelar.png" alt="Modal de confirmação de cancelamento do empréstimo">
-        <span class="frame-hint">Ampliar ↗</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 6. VALIDAÇÃO COM A DIRETORA -->
-<section class="slide">
-  <h2 class="title">Comprovação — <em>Validação com a Diretora</em></h2>
-  <p class="lead">Apresentação dos fluxos de empréstimo e validação direta via WhatsApp com a Diretora Angela</p>
-  
-  <div class="shot-single card-wa step">
-    <div class="shot-card">
-      <div class="shot-header">
-        <div class="shot-title-group">
-          <span class="shot-tag">WhatsApp</span>
-          <h3 class="shot-title">Aprovação com a Diretora</h3>
-        </div>
-        <span class="shot-action action-green">Angela (Diretora) · ✓ Validado</span>
-      </div>
-      <div class="frame">
-        <img src="assets/whatsapp-validacao.png" alt="Print da conversa de validação no WhatsApp com a Diretora Angela">
-        <span class="frame-hint">Ampliar ↗</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 7. PRÓXIMA SPRINT -->
-<section class="slide next">
-  <h2 class="title">O que será feito na <em>próxima Sprint</em></h2>
-  <p class="lead">Divisão da HU22 em duas histórias incrementais entre a Sprint 4 e Sprint 5</p>
-  <div class="next-banner step"><b>Sprint 4</b> 29/10 — 11/11 · Divisão da HU22 (13 pontos)</div>
-  
   <div class="sprint4-cards">
     <div class="sprint4-card step">
       <div class="hu-top">
@@ -668,7 +534,7 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
       <p>Criação do endpoint de devolução, validações de status Pendente e limite de quantidade, recomposição de saldo no acervo e modal interativo no frontend com exibição de retirada vs. pendente.</p>
       <div class="meta">
         <span class="who">José Luís (JR) · Maria Camila (MS)</span>
-        <span class="badge-plan">Sprint 4 · Backlog</span>
+        <span class="badge-plan done4">✓ Concluído</span>
       </div>
     </div>
 
@@ -681,13 +547,142 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
       <p>Cálculo consolidado de itens (devolvidos + avariados + perdidos), transição automática do status para "Concluído" quando atingir o total retirado e bloqueio de devoluções em empréstimos já encerrados.</p>
       <div class="meta">
         <span class="who">Wenderson (WO) · Daniel (DS)</span>
-        <span class="badge-plan">Sprint 4 · Backlog</span>
+        <span class="badge-plan done4">✓ Concluído</span>
+      </div>
+    </div>
+  </div>
+  <p class="notes">2 histórias de usuário entregues totalizando 13 pontos de esforço na Sprint 4.</p>
+</section>
+
+<!-- 3. HU22.1 - DEVOLUÇÃO TOTAL E PARCIAL -->
+<section class="slide">
+  <h2 class="title">Devolução — <em>Parcial e Total</em></h2>
+  <p class="lead">HU22.1 · Modal interativo com controle de quantidade e atualização de saldo pendente · 8 pts · José Luís (JR), Maria Camila (MS)</p>
+  
+  <div class="shots-2">
+    <div class="shot-card step">
+      <div class="shot-header">
+        <div class="shot-title-group">
+          <span class="shot-tag">HU22.1</span>
+          <h3 class="shot-title">Modal de Devolução</h3>
+        </div>
+        <span class="shot-action action-green">Retirados vs. Pendentes</span>
+      </div>
+      <div class="frame">
+        <img src="assets/devolucao-modal.png" alt="Modal de registro de devolução com controle de quantidade">
+        <span class="frame-hint">Ampliar ↗</span>
+      </div>
+    </div>
+
+    <div class="shot-card step">
+      <div class="shot-header">
+        <div class="shot-title-group">
+          <span class="shot-tag">HU22.1</span>
+          <h3 class="shot-title">Devolução Parcial</h3>
+        </div>
+        <span class="shot-action action-green">✓ 1 devolvido · 3 pendentes</span>
+      </div>
+      <div class="frame">
+        <img src="assets/devolucao-parcial.png" alt="Tela de detalhes após registro de devolução parcial">
+        <span class="frame-hint">Ampliar ↗</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 8. LINKS -->
+<!-- 4. HU22.2 - CONCLUSÃO AUTOMÁTICA -->
+<section class="slide">
+  <h2 class="title">Devolução — <em>Conclusão Automática</em></h2>
+  <p class="lead">HU22.2 · Status "Concluído" automático, bloqueio de novas devoluções e envio ao histórico · 5 pts · Wenderson (WO), Daniel (DS)</p>
+  
+  <div class="shots-2">
+    <div class="shot-card step">
+      <div class="shot-header">
+        <div class="shot-title-group">
+          <span class="shot-tag">HU22.2</span>
+          <h3 class="shot-title">Empréstimo Concluído</h3>
+        </div>
+        <span class="shot-action action-green">✓ Ações bloqueadas</span>
+      </div>
+      <div class="frame">
+        <img src="assets/devolucao-conclusao.png" alt="Empréstimo concluído automaticamente com ações de devolução bloqueadas">
+        <span class="frame-hint">Ampliar ↗</span>
+      </div>
+    </div>
+
+    <div class="shot-card step">
+      <div class="shot-header">
+        <div class="shot-title-group">
+          <span class="shot-tag">HU22.2</span>
+          <h3 class="shot-title">Histórico de Concluídos</h3>
+        </div>
+        <span class="shot-action action-green">✓ Movido p/ histórico</span>
+      </div>
+      <div class="frame">
+        <img src="assets/devolucao-historico.png" alt="Aba de Empréstimos Concluídos listando os empréstimos finalizados">
+        <span class="frame-hint">Ampliar ↗</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. VALIDAÇÃO COM A STAKEHOLDER -->
+<section class="slide">
+  <h2 class="title">Comprovação — <em>Validação com a Stakeholder</em></h2>
+  <p class="lead">Apresentação das funcionalidades de devolução e validação via Google Meet com a Diretora Angela</p>
+  
+  <div class="shot-single card-meet step">
+    <div class="shot-card">
+      <div class="shot-header">
+        <div class="shot-title-group">
+          <span class="shot-tag">Google Meet</span>
+          <h3 class="shot-title">Validação com a Stakeholder</h3>
+        </div>
+        <span class="shot-action action-green">Angela (Diretora) · ✓ Validado</span>
+      </div>
+      <div class="frame">
+        <img src="assets/validacao-meet.jpg" alt="Registro da reunião de validação no Google Meet com a Diretora Angela">
+        <span class="frame-hint">Ampliar ↗</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PRÓXIMA SPRINT -->
+<section class="slide next">
+  <h2 class="title">O que será feito na <em>próxima Sprint</em></h2>
+  <p class="lead">Sprint 5 · HU22.3 (perda e avaria na devolução) e correções e melhorias do projeto</p>
+  <div class="next-banner step"><b>Sprint 5</b> Conclusão da HU22 · Registrar Devolução (Perda e Avaria)</div>
+
+  <div class="sprint4-cards">
+    <div class="sprint4-card step">
+      <div class="hu-top">
+        <span class="shot-tag">HU22.3</span>
+        <span class="pts-badge">8 pts</span>
+      </div>
+      <h3>Registrar Devolução (Perda e Avaria)</h3>
+      <p>Na devolução, informar quantidades "Perdido" e/ou "Danificado" (soma com devolvido não pode ultrapassar o pendente). Reduz a Quantidade Total de cópias, zera para "Inativo" e conclui o empréstimo quando completa o total retirado.</p>
+      <div class="meta">
+        <span class="who">Wenderson (WO) · Maria Camila (MS)</span>
+        <span class="badge-plan">Sprint 5 · Backlog</span>
+      </div>
+    </div>
+
+    <div class="sprint4-card step">
+      <div class="hu-top">
+        <span class="shot-tag">Melhorias</span>
+      </div>
+      <h3>Correções e Melhorias do Projeto</h3>
+      <p>Levantamento de bugs, inconsistências e oportunidades de melhoria em todo o sistema (código, usabilidade e validações), com priorização e correção das mais relevantes.</p>
+      <div class="meta">
+        <span class="who">José Luís (JR) · Daniel (DS)</span>
+        <span class="badge-plan">Sprint 5 · Backlog</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. LINKS -->
 <section class="slide slide-links">
   <h2 class="title">Links <em>importantes</em></h2>
   <div class="links">
@@ -701,8 +696,8 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
 </section>
 
 <div class="hud" id="hud">
-  <span>LivroCMEI · Sprint 3 Review · UFC Quixadá</span>
-  <span class="nav"><button id="prev" aria-label="Slide anterior">‹</button><span id="count">1 / 8</span><button id="next" aria-label="Próximo slide">›</button></span>
+  <span>LivroCMEI · Sprint 4 Review · UFC Quixadá</span>
+  <span class="nav"><button id="prev" aria-label="Slide anterior">‹</button><span id="count">1 / 7</span><button id="next" aria-label="Próximo slide">›</button></span>
 </div>
 </main>
 
