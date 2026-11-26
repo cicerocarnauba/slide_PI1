@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sprint 4 Review · LivroCMEI · Projeto Integrado I</title>
-<meta name="description" content="Sprint 4 Review do LivroCMEI – Sistema de Gerenciamento de Acervo e Circulação. UFC Campus Quixadá, Projeto Integrado I.">
+<title>Sprint 5 Review · LivroCMEI · Projeto Integrado I</title>
+<meta name="description" content="Sprint 5 Review do LivroCMEI – Sistema de Gerenciamento de Acervo e Circulação. UFC Campus Quixadá, Projeto Integrado I.">
 <style>
 :root{
   --dk:#052E16; --g1:#166534; --g2:#16A34A; --g3:#22C55E; --lt:#F0FDF4; --tx:#0F172A;
@@ -416,9 +416,9 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
 .shot-single.card-wa .shot-card{width:654px}
 .shot-single.card-wa .frame{width:626px;height:459px;background:#0b141a;border-color:#1e293b}
 .shot-single.card-wa .frame img{width:100%;height:100%;object-fit:fill}
-.shot-single.card-meet .shot-card{width:640px}
-.shot-single.card-meet .frame{width:612px;height:459px;background:#0F172A;border-color:#1e293b}
-.shot-single.card-meet .frame img{width:100%;height:100%;object-fit:contain}
+.shots-2.shots-meet .shot-tag,.shots-2.shots-meet .shot-title,.shots-2.shots-meet .shot-action{white-space:nowrap}
+.shots-2.shots-meet .shot-card .frame{height:288px;background:#0F172A;border-color:#1E293B}
+.shots-2.shots-meet .shot-card .frame img{object-fit:cover}
 
 /* sprint 4 planning cards */
 .sprint4-cards{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:14px}
@@ -503,8 +503,8 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
   <!-- Left Content -->
   <div class="cover-content">
     <div class="accent-bar"></div>
-    <div class="badge-sprint">Sprint 4 · 29/10 — 11/11</div>
-    <h1>Sprint 4 <span class="highlight">Review</span></h1>
+    <div class="badge-sprint">Sprint 5 · 12/11 — 25/11</div>
+    <h1>Sprint 5 <span class="highlight">Review</span></h1>
     <p class="lead">LivroCMEI — Sistema de Gerenciamento de Acervo e Circulação</p>
     <div class="divider"></div>
     <div class="credits">
@@ -524,54 +524,53 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
 <!-- 2. O QUE FOI FEITO -->
 <section class="slide">
   <h2 class="title">O que foi <em>feito</em></h2>
-  <p class="lead">Sprint 4 (29/10 — 11/11) · <b>2 histórias de usuário</b> entregues na divisão da HU22 (13 pontos)</p>
+  <p class="lead">Sprint 5 (12/11 — 25/11) · Conclusão da <b>HU22.3</b> (8 pontos), melhorias de interface e build Windows</p>
 
   <div class="sprint4-cards">
     <div class="sprint4-card step">
       <div class="hu-top">
-        <span class="shot-tag">HU22.1</span>
+        <span class="shot-tag">HU22.3</span>
         <span class="pts-badge">8 pts</span>
       </div>
-      <h3>Registrar Devolução Total e Parcial</h3>
-      <p>Criação do endpoint de devolução, validações de status Pendente e limite de quantidade, recomposição de saldo no acervo e modal interativo no frontend com exibição de retirada vs. pendente.</p>
+      <h3>Registrar Devolução (Perda e Avaria)</h3>
+      <p>Registro de exemplares perdidos e/ou danificados na devolução com validação do limite pendente, redução proporcional da quantidade total de cópias, inativação automática ao zerar o estoque e conclusão do empréstimo.</p>
       <div class="meta">
-        <span class="who">José Luís (JR) · Maria Camila (MS)</span>
+        <span class="who">Wenderson (WO) · Maria Camila (MS)</span>
         <span class="badge-plan done4">✓ Concluído</span>
       </div>
     </div>
 
     <div class="sprint4-card step">
       <div class="hu-top">
-        <span class="shot-tag">HU22.2</span>
-        <span class="pts-badge">5 pts</span>
+        <span class="shot-tag">Melhorias</span>
       </div>
-      <h3>Conclusão Automática do Empréstimo e Bloqueios</h3>
-      <p>Cálculo consolidado de itens (devolvidos + avariados + perdidos), transição automática do status para "Concluído" quando atingir o total retirado e bloqueio de devoluções em empréstimos já encerrados.</p>
+      <h3>Correções, Melhorias de UI e Build Windows</h3>
+      <p>Ícones 100% offline com react-icons, padronização de tabelas, tipografia na escala Tailwind, sidebar responsiva, paginação dinâmica, ajustes de CI/Conventional Commits e empacotamento Windows (.exe portátil e instalador).</p>
       <div class="meta">
-        <span class="who">Wenderson (WO) · Daniel (DS)</span>
+        <span class="who">José Luís (JR) · Daniel (DS) · Cícero Higor</span>
         <span class="badge-plan done4">✓ Concluído</span>
       </div>
     </div>
   </div>
-  <p class="notes">2 histórias de usuário entregues totalizando 13 pontos de esforço na Sprint 4.</p>
+  <p class="notes">Todas as entregas planejadas para a Sprint 5 foram concluídas e integradas na branch main (PR #91).</p>
 </section>
 
-<!-- 3. HU22.1 - DEVOLUÇÃO TOTAL E PARCIAL -->
+<!-- 3. HU22.3 - PERDA E AVARIA -->
 <section class="slide">
-  <h2 class="title">Devolução — <em>Parcial e Total</em></h2>
-  <p class="lead">HU22.1 · Modal interativo com controle de quantidade e atualização de saldo pendente · 8 pts · José Luís (JR), Maria Camila (MS)</p>
+  <h2 class="title">Devolução — <em>Perda e Avaria</em></h2>
+  <p class="lead">HU22.3 · Tela Registrar Avaria, validação do pendente e conclusão automática · 8 pts · Wenderson (WO), Maria Camila (MS)</p>
   
   <div class="shots-2">
     <div class="shot-card step">
       <div class="shot-header">
         <div class="shot-title-group">
-          <span class="shot-tag">HU22.1</span>
-          <h3 class="shot-title">Modal de Devolução</h3>
+          <span class="shot-tag">HU22.3</span>
+          <h3 class="shot-title">Registrar Avaria</h3>
         </div>
-        <span class="shot-action action-green">Retirados vs. Pendentes</span>
+        <span class="shot-action action-green">Limite pendente validado</span>
       </div>
       <div class="frame">
-        <img src="assets/devolucao-modal.png" alt="Modal de registro de devolução com controle de quantidade">
+        <img src="assets/s5-registrar-avaria.png" alt="Tela Registrar avaria com contadores de exemplares perdidos e danificados">
         <span class="frame-hint">Ampliar ↗</span>
       </div>
     </div>
@@ -579,35 +578,35 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
     <div class="shot-card step">
       <div class="shot-header">
         <div class="shot-title-group">
-          <span class="shot-tag">HU22.1</span>
-          <h3 class="shot-title">Devolução Parcial</h3>
+          <span class="shot-tag">HU22.3</span>
+          <h3 class="shot-title">Avaria Registrada</h3>
         </div>
-        <span class="shot-action action-green">✓ 1 devolvido · 3 pendentes</span>
+        <span class="shot-action action-green">✓ Concluído · 0 pendentes</span>
       </div>
       <div class="frame">
-        <img src="assets/devolucao-parcial.png" alt="Tela de detalhes após registro de devolução parcial">
+        <img src="assets/s5-avaria-registrada.png" alt="Detalhes do empréstimo após registrar perda e avaria com conclusão automática">
         <span class="frame-hint">Ampliar ↗</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 4. HU22.2 - CONCLUSÃO AUTOMÁTICA -->
+<!-- 4. MELHORIAS DE UI E OFFLINE -->
 <section class="slide">
-  <h2 class="title">Devolução — <em>Conclusão Automática</em></h2>
-  <p class="lead">HU22.2 · Status "Concluído" automático, bloqueio de novas devoluções e envio ao histórico · 5 pts · Wenderson (WO), Daniel (DS)</p>
+  <h2 class="title">Melhorias — <em>Interface e Offline</em></h2>
+  <p class="lead">PR #85 · Ícones 100% offline (react-icons), padronização visual das tabelas, abas com contadores e paginação dinâmica</p>
   
   <div class="shots-2">
     <div class="shot-card step">
       <div class="shot-header">
         <div class="shot-title-group">
-          <span class="shot-tag">HU22.2</span>
-          <h3 class="shot-title">Empréstimo Concluído</h3>
+          <span class="shot-tag">UI · Offline</span>
+          <h3 class="shot-title">Tela Inicial Atualizada</h3>
         </div>
-        <span class="shot-action action-green">✓ Ações bloqueadas</span>
+        <span class="shot-action action-green">react-icons · sem CDN</span>
       </div>
       <div class="frame">
-        <img src="assets/devolucao-conclusao.png" alt="Empréstimo concluído automaticamente com ações de devolução bloqueadas">
+        <img src="assets/s5-home-offline.png" alt="Tela inicial do LivroCMEI com ícones offline via react-icons">
         <span class="frame-hint">Ampliar ↗</span>
       </div>
     </div>
@@ -615,13 +614,13 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
     <div class="shot-card step">
       <div class="shot-header">
         <div class="shot-title-group">
-          <span class="shot-tag">HU22.2</span>
-          <h3 class="shot-title">Histórico de Concluídos</h3>
+          <span class="shot-tag">Padronização</span>
+          <h3 class="shot-title">Listagens e Paginação</h3>
         </div>
-        <span class="shot-action action-green">✓ Movido p/ histórico</span>
+        <span class="shot-action action-green">Tailwind · sidebar responsiva</span>
       </div>
       <div class="frame">
-        <img src="assets/devolucao-historico.png" alt="Aba de Empréstimos Concluídos listando os empréstimos finalizados">
+        <img src="assets/s5-emprestimos-padronizado.png" alt="Tela Gerenciar empréstimos com tipografia e tabela padronizadas">
         <span class="frame-hint">Ampliar ↗</span>
       </div>
     </div>
@@ -631,60 +630,40 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
 <!-- 5. VALIDAÇÃO COM A STAKEHOLDER -->
 <section class="slide">
   <h2 class="title">Comprovação — <em>Validação com a Stakeholder</em></h2>
-  <p class="lead">Apresentação das funcionalidades de devolução e validação via Google Meet com a Diretora Angela</p>
+  <p class="lead">Reunião em 25/11 com a Diretora Ângela — a cliente baixou o executável e testou a aplicação no próprio computador</p>
   
-  <div class="shot-single card-meet step">
-    <div class="shot-card">
+  <div class="shots-2 shots-meet">
+    <div class="shot-card step">
       <div class="shot-header">
         <div class="shot-title-group">
-          <span class="shot-tag">Google Meet</span>
-          <h3 class="shot-title">Validação com a Stakeholder</h3>
+          <span class="shot-tag">Meet · 25/11</span>
+          <h3 class="shot-title">Entrega da Release</h3>
         </div>
-        <span class="shot-action action-green">Angela (Diretora) · ✓ Validado</span>
+        <span class="shot-action action-green">Ângela (Diretora) · ✓ Validado</span>
       </div>
       <div class="frame">
-        <img src="assets/validacao-meet.jpg" alt="Registro da reunião de validação no Google Meet com a Diretora Angela">
+        <img src="assets/s5-validacao-meet.jpg" alt="Reunião no Google Meet com envio do executável portátil LivroCMEI v1.0.2 para a Diretora Ângela">
+        <span class="frame-hint">Ampliar ↗</span>
+      </div>
+    </div>
+
+    <div class="shot-card step">
+      <div class="shot-header">
+        <div class="shot-title-group">
+          <span class="shot-tag">PC da Cliente</span>
+          <h3 class="shot-title">Teste da Aplicação</h3>
+        </div>
+        <span class="shot-action action-green">✓ Testado no próprio PC</span>
+      </div>
+      <div class="frame">
+        <img src="assets/s5-validacao-local.jpg" alt="Diretora Ângela compartilhando a tela e testando o LivroCMEI diretamente no próprio computador">
         <span class="frame-hint">Ampliar ↗</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 6. PRÓXIMA SPRINT -->
-<section class="slide next">
-  <h2 class="title">O que será feito na <em>próxima Sprint</em></h2>
-  <p class="lead">Sprint 5 · HU22.3 (perda e avaria na devolução) e correções e melhorias do projeto</p>
-  <div class="next-banner step"><b>Sprint 5</b> Conclusão da HU22 · Registrar Devolução (Perda e Avaria)</div>
-
-  <div class="sprint4-cards">
-    <div class="sprint4-card step">
-      <div class="hu-top">
-        <span class="shot-tag">HU22.3</span>
-        <span class="pts-badge">8 pts</span>
-      </div>
-      <h3>Registrar Devolução (Perda e Avaria)</h3>
-      <p>Na devolução, informar quantidades "Perdido" e/ou "Danificado" (soma com devolvido não pode ultrapassar o pendente). Reduz a Quantidade Total de cópias, zera para "Inativo" e conclui o empréstimo quando completa o total retirado.</p>
-      <div class="meta">
-        <span class="who">Wenderson (WO) · Maria Camila (MS)</span>
-        <span class="badge-plan">Sprint 5 · Backlog</span>
-      </div>
-    </div>
-
-    <div class="sprint4-card step">
-      <div class="hu-top">
-        <span class="shot-tag">Melhorias</span>
-      </div>
-      <h3>Correções e Melhorias do Projeto</h3>
-      <p>Levantamento de bugs, inconsistências e oportunidades de melhoria em todo o sistema (código, usabilidade e validações), com priorização e correção das mais relevantes.</p>
-      <div class="meta">
-        <span class="who">José Luís (JR) · Daniel (DS)</span>
-        <span class="badge-plan">Sprint 5 · Backlog</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 7. LINKS -->
+<!-- 6. LINKS -->
 <section class="slide slide-links">
   <h2 class="title">Links <em>importantes</em></h2>
   <div class="links">
@@ -698,8 +677,8 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
 </section>
 
 <div class="hud" id="hud">
-  <span>LivroCMEI · Sprint 4 Review · UFC Quixadá</span>
-  <span class="nav"><button id="prev" aria-label="Slide anterior">‹</button><span id="count">1 / 7</span><button id="next" aria-label="Próximo slide">›</button></span>
+  <span>LivroCMEI · Sprint 5 Review · UFC Quixadá</span>
+  <span class="nav"><button id="prev" aria-label="Slide anterior">‹</button><span id="count">1 / 6</span><button id="next" aria-label="Próximo slide">›</button></span>
 </div>
 </main>
 
